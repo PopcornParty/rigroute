@@ -33,4 +33,9 @@ Supported model formats should prioritise GLB/glTF. Do not embed binary model da
 
 ## Current seed
 
-The starter entries are real products with manufacturer-linked facts. Their model status is deliberately `not-yet-added`; they are not represented as having 3D models until an exact, legally reusable model is obtained and verified.
+The starter entries are real products with manufacturer-linked facts. Three original procedural glTF reference models are bundled. They are labelled `representative`, not `1:1`, because they are simplified reference geometry rather than manufacturer CAD. Exact geometry remains a separate future verification task.
+
+
+## Current catalogue taxonomy
+
+The starter taxonomy contains 12 top-level categories and 111 subcategories spanning technology, transport, home, tools, science, architecture, sport, fashion, arts, food, infrastructure and materials. This is a navigation framework, not a claim that every subcategory already has populated product entries. Grow the entry database only with source-linked, identifiable objects.
