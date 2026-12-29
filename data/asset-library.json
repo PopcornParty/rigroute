@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "title": "RigRoute 3D Asset Library",
+  "description": "A locally bundled reference library of real products and generic room assets. Product facts and 3D geometry are tracked independently; only verified, dimension-matched models may be labelled 1:1.",
+  "units": "mm",
+  "entries": [
+    {
+      "id": "corsair-4000d-airflow-black",
+      "type": "product",
+      "name": "4000D Airflow (Black)",
+      "manufacturer": "Corsair",
+      "modelNumber": "CC-9011200-WW",
+      "category": [
+        "PC hardware",
+        "PC cases"
+      ],
+      "summary": "ATX mid-tower PC case with tempered-glass side panel.",
+      "facts": {
+        "formFactor": "ATX mid-tower",
+        "motherboardSupport": [
+          "Mini-ITX",
+          "Micro-ATX",
+          "ATX"
+        ],
+        "dimensions": {
+          "width": 230,
+          "height": 466,
+          "depth": 453,
+          "unit": "mm",
+          "status": "manufacturer-published"
+        },
+        "maxGpuLength": 360,
+        "maxCpuCoolerHeight": 170,
+        "maxPsuLength": 220,
+        "sidePanel": "Tempered glass"
+      },
+      "sources": [
+        {
+          "label": "Corsair official product specifications",
+          "url": "https://www.corsair.com/uk/en/p/pc-cases/cc-9011200-ww/4000d-airflow-tempered-glass-mid-tower-atx-case-black-cc-9011200-ww",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "model": {
+        "format": null,
+        "path": null,
+        "thumbnail": null,
+        "geometryStatus": "not-yet-added",
+        "accuracy": "unavailable",
+        "dimensionsVerified": false,
+        "license": null,
+        "attribution": null
+      },
+      "tags": [
+        "PC",
+        "case",
+        "mid-tower",
+        "airflow",
+        "black"
+      ]
+    },
+    {
+      "id": "elgato-stream-deck-neo",
+      "type": "product",
+      "name": "Stream Deck Neo",
+      "manufacturer": "Elgato",
+      "modelNumber": null,
+      "category": [
+        "Creator equipment",
+        "Streaming controls"
+      ],
+      "summary": "Eight-key shortcut controller with two touch points.",
+      "facts": {
+        "lcdKeys": 8,
+        "touchPoints": 2,
+        "connection": "USB-C 2.0",
+        "weightGrams": 210,
+        "dimensions": {
+          "width": 107,
+          "height": 78,
+          "depth": 26,
+          "unit": "mm",
+          "status": "manufacturer-published"
+        }
+      },
+      "sources": [
+        {
+          "label": "Elgato official product specifications",
+          "url": "https://www.elgato.com/uk/en/p/stream-deck-neo",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "model": {
+        "format": null,
+        "path": null,
+        "thumbnail": null,
+        "geometryStatus": "not-yet-added",
+        "accuracy": "unavailable",
+        "dimensionsVerified": false,
+        "license": null,
+        "attribution": null
+      },
+      "tags": [
+        "creator",
+        "streaming",
+        "shortcut controller",
+        "USB-C"
+      ]
+    },
+    {
+      "id": "logitech-g502-x-wired",
+      "type": "product",
+      "name": "G502 X Wired Gaming Mouse",
+      "manufacturer": "Logitech G",
+      "modelNumber": "910-006139",
+      "category": [
+        "Peripherals",
+        "Mice"
+      ],
+      "summary": "Wired gaming mouse with HERO 25K sensor and LIGHTFORCE hybrid switches.",
+      "facts": {
+        "weightGrams": 89,
+        "sensor": "HERO 25K",
+        "switchTechnology": "LIGHTFORCE hybrid optical-mechanical",
+        "connection": "USB wired"
+      },
+      "sources": [
+        {
+          "label": "Logitech G UK official product specifications",
+          "url": "https://www.logitechg.com/en-gb/shop/p/g502-x-wired-lightforce.910-006139",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "model": {
+        "format": null,
+        "path": null,
+        "thumbnail": null,
+        "geometryStatus": "not-yet-added",
+        "accuracy": "unavailable",
+        "dimensionsVerified": false,
+        "license": null,
+        "attribution": null
+      },
+      "tags": [
+        "mouse",
+        "gaming",
+        "wired",
+        "Logitech G"
+      ]
+    }
+  ]
+}
