@@ -36,6 +36,18 @@ async function enhanceArticle(title,parsed){
  const links=(parsed.links||[]).filter(x=>x.ns===0&&x["*"]&&x["*"]!==title).slice(0,10);if(links.length){const related=document.createElement("section");related.className="related";related.innerHTML="<h2>Related articles</h2><div class=relatedgrid>"+links.map(x=>'<a href="#" data-article="'+esc(x["*"])+'">'+esc(x["*"])+" →</a>").join("")+"</div>";body.append(related)}
 }
 function categorySearch(name,sub){searchWiki(sub ? sub : name)}
-$("searchForm").addEventListener("submit",e=>{e.preventDefault();let q=$("search").value.trim();if(q)searchWiki(q)});$("content").addEventListener("click",e=>{let a=e.target.closest("[data-article]");if(a){e.preventDefault();article(a.dataset.article);return}let c=e.target.closest("[data-category]");if(c){e.preventDefault();let name=c.dataset.category;$("crumb").textContent="Explore / "+name;$("content").innerHTML='<h1 class="sectiontitle">'+esc(name)+'</h1><div class="subnav">'+(CATEGORIES.find(x=>x[0]===name)||[]).slice(1).map(s=>'<button data-subject="'+esc(s)+'">'+esc(s)+'</button>').join("")+'</div><div id="categoryResults" class="loading">Choose a subcategory or browse '+esc(name)+'.</div>';}$("content").addEventListener("click",e=>{let s=e.target.closest("[data-subject]");if(s){$("content").querySelectorAll("[data-subject]").forEach(x=>x.classList.remove("active"));s.classList.add("active");searchWiki(s.dataset.subject)}});$("homeLink").onclick=e=>{e.preventDefault();history.pushState({home:true},"",location.pathname);home()};window.addEventListener("popstate",()=>{let t=decodeURIComponent(location.hash.slice(1));if(t)article(t,false);else home()});
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();let q=$("search").value.trim();if(q)searchWiki(q)});$("content").addEventListener("click",e=>{
+ let a=e.target.closest("[data-article]");
+ if(a){e.preventDefault();article(a.dataset.article);return}
+ let c=e.target.closest("[data-category]");
+ if(c){
+  e.preventDefault();let name=c.dataset.category;
+  $("crumb").textContent="Explore / "+name;
+  $("content").innerHTML='<h1 class="sectiontitle">'+esc(name)+'</h1><div class="subnav">'+(CATEGORIES.find(x=>x[0]===name)||[]).slice(1).map(x=>'<button type="button" data-subject="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div><div class="sidehint">Choose a topic to see matching encyclopedia articles.</div><div id="categoryResults"></div>';
+ }
+ let sub=e.target.closest("[data-subject]");
+ if(sub){$("content").querySelectorAll("[data-subject]").forEach(x=>x.classList.remove("active"));sub.classList.add("active");searchWiki(sub.dataset.subject)}
+});
+$("homeLink").onclick=e=>{e.preventDefault();history.pushState({home:true},"",location.pathname);home()};window.addEventListener("popstate",()=>{let t=decodeURIComponent(location.hash.slice(1));if(t)article(t,false);else home()});
 $("randomBtn").onclick=async()=>{try{const d=await api({action:"query",list:"random",rnnamespace:0,rnlimit:1});article(d.query.random[0].title)}catch(e){searchWiki("featured articles")}};$("settingsBtn").onclick=()=>$("settings").classList.add("open");$("closeSettings").onclick=()=>$("settings").classList.remove("open");$("settings").onclick=e=>{if(e.target.id==="settings")$("settings").classList.remove("open")};$("theme").onchange=e=>{prefs.theme=e.target.value;savePrefs()};$("textSize").onchange=e=>{prefs.textSize=e.target.value;savePrefs()};$("width").onchange=e=>{prefs.width=e.target.value;savePrefs()};applyPrefs();if(location.hash)article(decodeURIComponent(location.hash.slice(1)));else home();
 </script></body></html>
