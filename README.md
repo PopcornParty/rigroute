@@ -40,3 +40,16 @@ The My setup page includes a side-by-side comparison for two saved inventory ite
 ## Sourced starter gear catalogue
 
 The Gear catalogue page currently contains four starter entries: AMD Ryzen 5 5600, NVIDIA GeForce RTX 5060 reference specifications, Kingston FURY Beast DDR4 series, and Kingston NV3 1TB (SNV3S/1000G). Each entry links to a manufacturer page or datasheet and can be added to the local equipment inventory. The catalogue is intentionally small; it does not imply that these products are suitable for every build or compatible with one another. Exact model variants and part numbers must be checked against the linked manufacturer source. Prices are not included.
+
+## Catalogue expansion
+
+The searchable Gear catalogue includes six entries, each with a manufacturer source link and a source-check date in the interface:
+
+- AMD Ryzen 5 5600 — AMD
+- NVIDIA GeForce RTX 5060 reference specifications — NVIDIA
+- Kingston FURY Beast DDR4 series — Kingston
+- Kingston NV3 1TB (SNV3S/1000G) — Kingston
+- Dell 27 Gaming Monitor G2724D — [Dell UK product page](https://www.dell.com/en-gb/shop/accessories/apd/210-BHTK)
+- Logitech C920 HD Pro Webcam — [Logitech UK product page](https://www.logitech.com/en-gb/shop/p/c920-pro-hd-webcam.960-001055)
+
+The Dell entry records its QHD resolution and different maximum refresh rates over DisplayPort and HDMI. The Logitech entry records 1080p/30fps, its 78° diagonal field of view, autofocus and built-in stereo microphones. Catalogue specifications were checked against the linked manufacturer pages on 29 December 2026. The list remains a starter catalogue, not an exhaustive database; confirm exact variants and supported features with the manufacturer before making a purchase or compatibility decision.
