@@ -5,7 +5,7 @@
 ## Current MVP
 
 - Responsive dashboard for desktop and mobile
-- Equipment inventory with categories, intended use, optional prices and optional default connector/port-role details
+- Equipment inventory with categories, intended use, optional prices, user-entered specs/notes, searchable text and category filters, plus optional default connector/port-role details
 - Setup coverage overview and tracked equipment value
 - Saved setup brief with a target budget and priorities
 - Upgrade route with estimated costs and priority levels
