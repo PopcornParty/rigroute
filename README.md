@@ -19,4 +19,4 @@ A standalone reference encyclopedia for real-world products and objects, built a
 Never call a model 1:1 unless the exact product variant and its dimensions/geometry have been verified. Keep manufacturer facts source-linked. Unknown facts stay unknown. Record the model's licence and attribution before bundling it.
 
 ## Deployment
-GitHub Pages deploys the static app, data and local asset folders from `main`. The current interface is a working catalogue and facts browser; the interactive GLB viewer and verified model collection are the next implementation stage.
+GitHub Pages deploys the static app, data and local asset folders from `main`. The interface includes light/dark/system themes, saved display preferences, category and subcategory navigation, and an interactive glTF viewer with orbit, zoom, reset and fullscreen controls. Three original procedural reference models are bundled for the starter entries. They are explicitly labelled representative, not 1:1 manufacturer geometry. The taxonomy currently spans 12 top-level categories and 111 subcategories; the product catalogue itself is still a small seed and must grow with sourced entries.
