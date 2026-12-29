@@ -423,7 +423,8 @@ function loadKnownPc(){
  [['studio-cpu','ryzen 5 5600'],['studio-gpu','rtx 5060'],['studio-ram','kingston fury beast ddr4'],['studio-storage','kingston nv3 1tb']].forEach(([id,q])=>{const p=CATALOGUE.find(x=>x.name.toLowerCase().includes(q));if(p)document.getElementById(id).value=p.id});
  document.getElementById('studio-pc-status').textContent='Example profile filled from catalogue products. Check the exact RAM kit and storage part number before saving.';
 }
-function pcSpecs(p){const base=p.parts.map(x=>x.kind+': '+x.name);if(p.details?.gpu)base.push('Exact GPU: '+p.details.gpu);if(p.details?.ramCapacity||p.details?.ramSpeed)base.push('Memory: '+[p.details.ramCapacity,p.details.ramSpeed].filter(Boolean).join(' '));if(p.details?.storage)base.push('Exact storage: '+p.details.storage);return base.join(' · ')}
+function pcShortSpecs(p){const base=p.parts.map(x=>x.kind+': '+x.name);if(p.details?.gpu)base.push('Exact GPU: '+p.details.gpu);if(p.details?.ramCapacity||p.details?.ramSpeed)base.push('Memory: '+[p.details.ramCapacity,p.details.ramSpeed].filter(Boolean).join(' '));if(p.details?.storage)base.push('Exact storage: '+p.details.storage);return base.join(' · ')}
+function pcSpecs(p){return p.parts.map(x=>x.kind+': '+x.name+(x.specs?' — '+x.specs:'')).concat([p.details?.gpu?'Exact GPU model: '+p.details.gpu:'',p.details?.ramCapacity||p.details?.ramSpeed?'Exact memory: '+[p.details.ramCapacity,p.details.ramSpeed].filter(Boolean).join(' '):'',p.details?.storage?'Exact storage model: '+p.details.storage:''].filter(Boolean)).join('\n')}
 function currentPc(){return data.pcs.find(p=>p.id===selectedPcId)||data.pcs[data.pcs.length-1]||null}
 function savePcProfile(){
  const ids=['studio-cpu','studio-gpu','studio-ram','studio-storage','studio-board','studio-psu','studio-case-product'].map(id=>document.getElementById(id).value);
@@ -464,7 +465,7 @@ function renderStudioScene(){
    ['scene-board','scene-chip','scene-ram','scene-gpu','scene-fan'].forEach(c=>{const part=document.createElement('span');part.className=c;glass.appendChild(part)});
    tower.appendChild(glass);btn.appendChild(tower);
    const label=document.createElement('span');label.className='scene-label';label.textContent=p.name;btn.appendChild(label);
-   const details=document.createElement('span');details.className='scene-spec';details.textContent=pcSpecs(p);btn.appendChild(details);
+   const details=document.createElement('span');details.className='scene-spec';details.textContent=pcShortSpecs(p);btn.appendChild(details);
   }else{
    const label=document.createElement('span');label.className='scene-label';label.textContent=o.name;btn.appendChild(label);
   }
