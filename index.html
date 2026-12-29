@@ -159,7 +159,7 @@ document.getElementById('connection-form').addEventListener('submit',e=>{
  const a=document.getElementById('conn-a').value.trim(),b=document.getElementById('conn-b').value.trim(),at=document.getElementById('conn-a-type').value,bt=document.getElementById('conn-b-type').value,ar=document.getElementById('conn-a-role').value,br=document.getElementById('conn-b-role').value;
  const match=at===bt,direction=(ar==='out'&&br==='in')||(ar==='in'&&br==='out')||ar==='both'||br==='both';
  const ka=findKnownDevice(a),kb=findKnownDevice(b);
- const portA=ka?.ports.find(p=>p.type===at),portB=kb?.ports.find(p=>p.type===bt);
+ const portA=ka?.ports.find(p=>p.type===at&&(p.role===ar||p.role==='both')),portB=kb?.ports.find(p=>p.type===bt&&(p.role===br||p.role==='both'));
  let status='warn',title='Needs a closer check',detail='';
  if(ka&&!portA||kb&&!portB){
   title='Selected connector is not listed for this catalogue model';
@@ -170,7 +170,7 @@ document.getElementById('connection-form').addEventListener('submit',e=>{
  }else if(!direction){
   title='Connector matches, but port roles need checking';
   detail='Both ends are set to the same one-way role. Check which device sends and which receives the signal.';
- }else if(ka&&kb&&portA&&portB&&((portA.role!=='both'&&portA.role!==ar)||(portB.role!=='both'&&portB.role!==br))){
+ }else if(ka&&kb&&((ka.ports.some(p=>p.type===at)&&!portA)||(kb.ports.some(p=>p.type===bt)&&!portB))){
   title='Port role differs from the known model profile';
   detail='The selected role does not agree with the manufacturer port role recorded for at least one exact catalogue model. Recheck the device port and cable direction.';
  }else{
