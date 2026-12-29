@@ -85,7 +85,7 @@ function renderUpgradeBudget(){
  }
 }
 function upgradeCost(x){return Number.isFinite(x.retailerPrice)&&x.retailerPrice>=0?x.retailerPrice:(Number.isFinite(x.cost)&&x.cost>=0?x.cost:null)}
-function safeHttpUrl(value){try{const u=new URL(value);return u.protocol==='https:'||u.protocol==='http:'?u.href:''}catch{return ''}}
+function safeHttpUrl(value){const v=String(value||'').trim();return /^https?:\/\//i.test(v)?v:''}
 function saveUpgrade(id){
  const item=data.upgrades.find(x=>x.id===id);if(!item)return;
  const cost=document.getElementById('upgrade-edit-cost-'+id).value;
