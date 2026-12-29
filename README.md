@@ -89,3 +89,7 @@ The curated starter catalogue now includes Logitech Brio 500, HyperX SoloCast 2 
 ## Catalogue browsing and comparison
 
 The gear catalogue supports text search, category filtering and sorting by featured order, product name or category. Equipment comparisons render as a side-by-side specification table and omit fields that are not listed for either item. When a field appears for only one product, the other is explicitly shown as not listed. The comparison remains a reference of supplied specification text, not a benchmark, product ranking or compatibility verdict.
+
+## Expanded peripherals and capture catalogue
+
+The starter catalogue now also includes the wired Logitech G515 TKL, Razer DeathAdder V3, Elgato HD60 X and ASUS TUF Gaming VG27AQ3A. Keyboard and capture-card categories are available in the catalogue filter. Comparison fields include additional keyboard, display and capture-card details, including capture versus passthrough limits. The HD60 X entry distinguishes capture limits from passthrough limits; the ASUS monitor entry distinguishes DisplayPort and HDMI refresh-rate limits. Always verify the exact regional model and connection path on the linked manufacturer page. These entries are specification references, not compatibility checks or performance rankings.
