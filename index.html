@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0b0d14"><meta name="description" content="RigRoute helps gamers and creators plan, build, optimise and upgrade their complete setup.">
+<meta name="theme-color" content="#0b0d14"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon.svg"><meta name="description" content="RigRoute helps gamers and creators plan, build, optimise and upgrade their complete setup.">
 <title>RigRoute — Your setup, figured out.</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
@@ -173,7 +173,7 @@ data.connections=data.connections||[];
 data.room=data.room||[];
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
 function money(n){return new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(n||0)}
-function go(page){if(page==='catalogue')renderCatalogue();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+page));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.getElementById('crumb').textContent=({overview:'Overview','my-setup':'My setup',build:'Build & plan',upgrades:'Upgrade route',optimise:'Optimise',connections:'Connections',designer:'Room designer',catalogue:'Gear catalogue'})[page];window.scrollTo({top:0,behavior:'smooth'})}
+function go(page){if(page==='catalogue')renderCatalogue();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+page));document.querySelectorAll('.nav button').forEach(x=>{const active=x.dataset.page===page;x.classList.toggle('active',active);if(active&&window.matchMedia('(max-width:900px)').matches)x.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})});document.getElementById('crumb').textContent=({overview:'Overview','my-setup':'My setup',build:'Build & plan',upgrades:'Upgrade route',optimise:'Optimise',connections:'Connections',designer:'Room designer',catalogue:'Gear catalogue'})[page];window.scrollTo({top:0,behavior:'smooth'})}
 document.getElementById('inventory-search').addEventListener('input',()=>{const el=document.getElementById('inventory');if(el)render()});document.getElementById('inventory-category').addEventListener('change',()=>render());
 document.getElementById('catalogue-search').addEventListener('input',renderCatalogue);document.getElementById('catalogue-category').addEventListener('change',renderCatalogue);document.getElementById('catalogue-sort').addEventListener('change',renderCatalogue);
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
@@ -385,4 +385,5 @@ function removeConnection(id){data.connections=data.connections.filter(x=>x.id!=
 function toggleCheck(i,on){data.checks=on?[...new Set([...data.checks,i])]:data.checks.filter(x=>x!==i);save()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 render();
+if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}))}
 </script></body></html>
