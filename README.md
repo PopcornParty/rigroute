@@ -65,3 +65,7 @@ The starter catalogue also includes the Logitech G502 X wired gaming mouse and E
 ## Inventory-linked build route
 
 The Build & plan page can generate a checklist based on the saved setup type, priority, target budget and inventory categories. It shows which core areas are already represented and which may be worth reviewing. Missing categories are prompts, not automatic purchase recommendations; the target budget is displayed separately and is not reduced by the estimated value of existing equipment. The route is generated locally from the user's saved data.
+
+## Catalogue-to-upgrade workflow
+
+Each catalogue card can add a product either to the equipment inventory or to the upgrade route. Catalogue-derived upgrade ideas retain the manufacturer source link and product category, start at Medium priority, and deliberately leave cost unset until the user checks a retailer. Duplicate catalogue upgrade entries are prevented. The route total counts only entered estimates; unknown prices are labelled rather than treated as free.
