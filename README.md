@@ -69,3 +69,7 @@ The Build & plan page can generate a checklist based on the saved setup type, pr
 ## Catalogue-to-upgrade workflow
 
 Each catalogue card can add a product either to the equipment inventory or to the upgrade route. Catalogue-derived upgrade ideas retain the manufacturer source link and product category, start at Medium priority, and deliberately leave cost unset until the user checks a retailer. Duplicate catalogue upgrade entries are prevented. The route total counts only entered estimates; unknown prices are labelled rather than treated as free.
+
+## Upgrade route editing
+
+Upgrade entries can be edited after creation. Users can set or clear an estimated GBP cost, change priority, update the reason/notes, and track status as Considering, Planned, Purchased or Skipped. Catalogue-derived entries retain their manufacturer source link. Unknown prices remain unset and are excluded from known-estimate totals rather than being treated as free.
