@@ -57,3 +57,7 @@ The Dell entry records its QHD resolution and different maximum refresh rates ov
 ## Catalogue and equipment comparison
 
 The Compare equipment panel now lets users choose from either their saved inventory or the six-product sourced starter catalogue. It compares available labelled fields side by side and links catalogue entries back to their manufacturer sources. Missing fields are shown as not listed; they are not treated as proof that a product lacks a feature. The comparison is a specification-text reference only and does not score products, benchmark performance, establish compatibility or recommend a purchase. User-inventory values remain user-entered.
+
+## Additional peripherals in the catalogue
+
+The starter catalogue also includes the Logitech G502 X wired gaming mouse and Elgato Wave:3 MK.2 USB microphone. Their manufacturer source links and check dates are shown in the app. The comparison parser recognises additional peripheral and microphone fields such as weight, sensor, switch type, capsule, polar pattern, bit depth, sample rate, frequency response and connection. This remains a comparison of listed specifications, not a quality score or compatibility guarantee.
