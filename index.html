@@ -286,7 +286,7 @@ function runPcCompatibility(){
  const pair=[a,b],cpu=pair.find(x=>x.role==='cpu'),board=pair.find(x=>x.role==='motherboard'),ram=pair.find(x=>x.role==='memory');
  let status='warn',title='Not enough information yet',detail='RigRoute could not identify a supported compatibility relationship from the labelled specifications. Add exact model details and clearly labelled fields to your equipment notes.';
  if(cpu&&board){
-  const exactSupport=(board.item.compat?.cpuSupport||[]).find(x=>String(x.model||'').toLowerCase().replace(/^amd\\s+/,'').replace(/\\s+/g,' ').trim()===cpu.cpuModel);
+  const exactSupport=(board.item.compat?.cpuSupport||[]).find(x=>String(x.model||'').toLowerCase().replace(/^amd\s+/,'').replace(/\s+/g,' ').trim()===cpu.cpuModel);
   if(!cpu.socket||!board.socket){title='Socket information missing';detail='Add Socket: ... to both components. A matching socket is necessary, but does not by itself prove processor support.'}
   else if(cpu.socket!==board.socket){status='bad';title='CPU and motherboard sockets do not match';detail='The recorded CPU socket is '+cpu.socket+' while the motherboard socket is '+board.socket+'. These socket specifications do not match.'}
   else if(exactSupport){
@@ -295,7 +295,7 @@ function runPcCompatibility(){
    else{status='good';title='CPU listed on this exact motherboard support page';detail='The manufacturer lists '+exactSupport.model+' for PCB revision '+exactSupport.pcb+', from BIOS '+exactSupport.minBios+'. '+(installedBios?'Your notes record BIOS '+installedBios+'. ':'Your installed BIOS version is not recorded. ')+'Verify the physical revision and installed BIOS.'}
   }else if(board.item.compat?.cpuSupport?.length){
    title='Exact CPU model not confirmed on this motherboard support list';detail='This profile has an exact-model CPU list, but it does not include '+(cpu.cpuModel||'the selected CPU')+'. Check the motherboard manufacturer CPU support page for the exact processor and PCB revision.';
-  }else if(/ryzen\\s*5000/i.test(board.specs['cpu support']||'')){
+  }else if(/ryzen\s*5000/i.test(board.specs['cpu support']||'')){
    status='good';title='Motherboard manufacturer lists Ryzen 5000 support';detail='The manufacturer lists Ryzen 5000 desktop processors for this motherboard family and the socket matches. RigRoute has not confirmed this exact CPU model or its minimum BIOS version; check the linked CPU support list before relying on the pairing.';
   }else if(!board.chipset){title='Socket matches; chipset support unknown';detail='Both components list '+cpu.socket+', but the motherboard chipset is missing. Add Chipset: ... and check the exact CPU-support list.'}
   else if(cpu.supportedChipsets.length&&!cpu.supportedChipsets.includes(board.chipset)){status='bad';title='Chipset not listed in this CPU support profile';detail='The chipset '+board.chipset+' is not in the recorded supported-chipset list for this CPU. Verify the exact board and CPU support pages before treating it as incompatible.'}
