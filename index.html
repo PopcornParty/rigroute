@@ -293,11 +293,12 @@ function runPcCompatibility(){
     status='good';title='CPU listed on this exact motherboard support page';
     detail='ASUS lists '+exactSupport.model+' for PCB revision '+exactSupport.pcb+', validated since BIOS '+exactSupport.minBios+'. '+(installedBios?'Your notes record BIOS '+installedBios+'. ':'Your installed BIOS version is not recorded. ')+'Check the physical board revision and installed BIOS; the compatibility result is specific to this motherboard model.';
    }
-  }else if(board.item.compat?.cpuSupport?.length){
-   title='Exact CPU model not confirmed on this motherboard support list';
-   detail='This motherboard profile contains an exact-model CPU support list, but it does not include '+(cpu.cpuModel||'the selected CPU')+'. RigRoute will not infer support from the chipset family alone. Check the motherboard manufacturer CPU support page for the exact processor and PCB revision.';
   }else if(!cpu.socket||!board.socket){title='Socket information missing';detail='Add Socket: ... to both components. A matching socket is necessary, but does not by itself prove that a processor will work in a particular motherboard.'}
   else if(cpu.socket!==board.socket){status='bad';title='CPU and motherboard sockets do not match';detail='The recorded CPU socket is '+cpu.socket+' while the motherboard socket is '+board.socket+'. These socket specifications do not match.'}
+  else if(board.item.compat?.cpuSupport?.length){
+   title='Exact CPU model not confirmed on this motherboard support list';
+   detail='This motherboard profile contains an exact-model CPU support list, but it does not include '+(cpu.cpuModel||'the selected CPU')+'. RigRoute will not infer support from the chipset family alone. Check the motherboard manufacturer CPU support page for the exact processor and PCB revision.';
+  }
   else if(!board.chipset){title='Socket matches; chipset support unknown';detail='Both components list '+cpu.socket+', but the motherboard chipset is missing. Add Chipset: ... and check the exact motherboard CPU-support list.'}
   else if(cpu.supportedChipsets.length&&!cpu.supportedChipsets.includes(board.chipset)){status='bad';title='Chipset not listed in this CPU support profile';detail='The chipset '+board.chipset+' is not in the recorded supported-chipset list for this CPU. Verify the exact board and CPU support pages before treating it as incompatible.'}
   else if(cpu.supportedChipsets.includes(board.chipset)){status='good';title='Chipset family listed as supported — BIOS still needs checking';detail='The socket matches and '+board.chipset+' appears in the manufacturer chipset support list for this CPU. This is not a final board-level confirmation: check the exact motherboard model, PCB revision, CPU support list and minimum BIOS version. Some older chipset families require selective BIOS support.'}
