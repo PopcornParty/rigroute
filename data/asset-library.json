@@ -147,6 +147,196 @@
         "wired",
         "Logitech G"
       ]
+    },
+    {
+      "id": "sony-wh1000xm5",
+      "type": "product",
+      "name": "WH-1000XM5 Wireless Noise Cancelling Headphones",
+      "manufacturer": "Sony",
+      "modelNumber": "WH-1000XM5",
+      "category": [
+        "Technology",
+        "Audio equipment"
+      ],
+      "summary": "Over-ear wireless headphones with active noise cancelling and 30 mm dynamic drivers.",
+      "facts": {
+        "weight": "Approx. 250 g",
+        "driverUnit": "30 mm",
+        "bluetooth": "Version 5.2",
+        "batteryLife": "Up to 30 hours with noise cancelling on",
+        "frequencyResponse": "4 Hz–40,000 Hz (wired, JEITA)",
+        "dimensions": {
+          "status": "Not published in the cited specification page"
+        }
+      },
+      "sources": [
+        {
+          "label": "Sony UK — WH-1000XM5 specifications",
+          "url": "https://www.sony.co.uk/electronics/support/wireless-bluetooth-headphones/wh-1000xm5/specifications",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "model": {
+        "format": "gltf",
+        "path": "./assets/models/technology/sony-wh1000xm5.gltf",
+        "thumbnail": null,
+        "geometryStatus": "representative",
+        "accuracy": "representative",
+        "dimensionsVerified": false,
+        "license": "Original procedural reference geometry",
+        "attribution": "Object Atlas; simplified silhouette, not Sony CAD"
+      },
+      "tags": [
+        "headphones",
+        "audio",
+        "wireless",
+        "noise cancelling"
+      ]
+    },
+    {
+      "id": "nintendo-switch-oled",
+      "type": "product",
+      "name": "Nintendo Switch — OLED Model",
+      "manufacturer": "Nintendo",
+      "modelNumber": "HEG-001",
+      "category": [
+        "Technology",
+        "Gaming consoles"
+      ],
+      "summary": "Hybrid handheld and TV console with a 7-inch OLED touchscreen and detachable Joy-Con controllers.",
+      "facts": {
+        "display": "7-inch OLED, 1280 × 720",
+        "internalStorage": "64 GB",
+        "weight": "Approx. 420 g with Joy-Con attached",
+        "wireless": "Wi-Fi 802.11 a/b/g/n/ac; Bluetooth 4.1",
+        "tvOutput": "Up to 1920 × 1080 at 60 fps",
+        "dimensions": {
+          "width": 242,
+          "height": 102,
+          "depth": 13.9,
+          "unit": "mm",
+          "status": "Manufacturer dimensions with Joy-Con attached"
+        }
+      },
+      "sources": [
+        {
+          "label": "Nintendo UK — Nintendo Switch OLED Model",
+          "url": "https://www.nintendo.com/en-gb/Hardware/Nintendo-Switch-Family/Nintendo-Switch-OLED-Model/Nintendo-Switch-OLED-Model-2000984.html",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "model": {
+        "format": "gltf",
+        "path": "./assets/models/technology/nintendo-switch-oled.gltf",
+        "thumbnail": null,
+        "geometryStatus": "representative",
+        "accuracy": "representative",
+        "dimensionsVerified": false,
+        "license": "Original procedural reference geometry",
+        "attribution": "Object Atlas; simplified silhouette, not Nintendo CAD"
+      },
+      "tags": [
+        "console",
+        "handheld",
+        "gaming",
+        "OLED"
+      ]
+    },
+    {
+      "id": "apple-iphone-16",
+      "type": "product",
+      "name": "iPhone 16",
+      "manufacturer": "Apple",
+      "modelNumber": "A18 generation",
+      "category": [
+        "Technology",
+        "Phones"
+      ],
+      "summary": "6.1-inch OLED smartphone with aluminium design and A18 chip.",
+      "facts": {
+        "display": "6.1-inch Super Retina XDR OLED",
+        "chip": "A18",
+        "weight": "170 g",
+        "storageOptions": "128 GB, 256 GB, 512 GB",
+        "materials": "Aluminium design; Ceramic Shield front; colour-infused glass back",
+        "dimensions": {
+          "width": 71.6,
+          "height": 147.6,
+          "depth": 7.8,
+          "unit": "mm",
+          "status": "Manufacturer-published dimensions"
+        }
+      },
+      "sources": [
+        {
+          "label": "Apple UK — iPhone 16 technical specifications",
+          "url": "https://www.apple.com/uk/iphone-16/specs/",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "model": {
+        "format": "gltf",
+        "path": "./assets/models/technology/apple-iphone-16.gltf",
+        "thumbnail": null,
+        "geometryStatus": "representative",
+        "accuracy": "representative",
+        "dimensionsVerified": false,
+        "license": "Original procedural reference geometry",
+        "attribution": "Object Atlas; simplified silhouette, not Apple CAD"
+      },
+      "tags": [
+        "smartphone",
+        "mobile",
+        "Apple",
+        "OLED"
+      ]
+    },
+    {
+      "id": "ikea-billy-80x28x106",
+      "type": "product",
+      "name": "BILLY Bookcase 80 × 28 × 106 cm",
+      "manufacturer": "IKEA",
+      "modelNumber": "302.638.44",
+      "category": [
+        "Home & Living",
+        "Furniture"
+      ],
+      "summary": "White, shallow bookcase with adjustable shelves; this entry identifies the 80 cm-wide, 106 cm-high variant.",
+      "facts": {
+        "designer": "Gillis Lundgren",
+        "materials": "Particleboard, paper foil, plastic edging; fibreboard back",
+        "shelfLoad": "Maximum 30 kg per shelf",
+        "dimensions": {
+          "width": 80,
+          "depth": 28,
+          "height": 106,
+          "unit": "cm",
+          "status": "Manufacturer-published dimensions"
+        }
+      },
+      "sources": [
+        {
+          "label": "IKEA UK — BILLY bookcase 80 × 28 × 106 cm",
+          "url": "https://www.ikea.com/gb/en/p/billy-bookcase-white-30263844/",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "model": {
+        "format": "gltf",
+        "path": "./assets/models/home/ikea-billy-80x28x106.gltf",
+        "thumbnail": null,
+        "geometryStatus": "representative",
+        "accuracy": "representative",
+        "dimensionsVerified": false,
+        "license": "Original procedural reference geometry",
+        "attribution": "Object Atlas; simplified shelf geometry, not IKEA CAD"
+      },
+      "tags": [
+        "bookcase",
+        "shelving",
+        "furniture",
+        "storage"
+      ]
     }
   ],
   "taxonomy": [
@@ -175,7 +365,8 @@
         "Keyboards",
         "Mice",
         "Controllers",
-        "Displays"
+        "Displays",
+        "Gaming consoles"
       ]
     },
     {
