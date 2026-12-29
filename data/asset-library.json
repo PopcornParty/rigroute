@@ -1,699 +1,155 @@
 {
-  "schemaVersion": 1,
-  "title": "Object Atlas",
-  "description": "A locally bundled encyclopedia of real-world products and objects. Product facts and 3D geometry are tracked independently; only verified, dimension-matched models may be labelled 1:1.",
-  "units": "mm",
-  "entries": [
-    {
-      "id": "corsair-4000d-airflow-black",
-      "type": "product",
-      "name": "4000D Airflow (Black)",
-      "manufacturer": "Corsair",
-      "modelNumber": "CC-9011200-WW",
-      "category": [
-        "Technology",
-        "PC cases"
-      ],
-      "summary": "ATX mid-tower PC case with tempered-glass side panel.",
-      "facts": {
-        "formFactor": "ATX mid-tower",
-        "motherboardSupport": [
-          "Mini-ITX",
-          "Micro-ATX",
-          "ATX"
-        ],
-        "dimensions": {
-          "width": 230,
-          "height": 466,
-          "depth": 453,
-          "unit": "mm",
-          "status": "manufacturer-published"
-        },
-        "maxGpuLength": 360,
-        "maxCpuCoolerHeight": 170,
-        "maxPsuLength": 220,
-        "sidePanel": "Tempered glass"
-      },
-      "sources": [
-        {
-          "label": "Corsair official product specifications",
-          "url": "https://www.corsair.com/uk/en/p/pc-cases/cc-9011200-ww/4000d-airflow-tempered-glass-mid-tower-atx-case-black-cc-9011200-ww",
-          "accessed": "2026-12-29"
-        }
-      ],
-      "model": {
-        "format": "gltf",
-        "path": "./assets/models/technology/corsair-4000d-airflow-black.gltf",
-        "thumbnail": null,
-        "geometryStatus": "representative",
-        "accuracy": "representative",
-        "dimensionsVerified": false,
-        "license": "Original procedural reference geometry",
-        "attribution": "Object Atlas; simplified reference geometry, not manufacturer CAD"
-      },
-      "tags": [
-        "PC",
-        "case",
-        "mid-tower",
-        "airflow",
-        "black"
-      ]
-    },
-    {
-      "id": "elgato-stream-deck-neo",
-      "type": "product",
-      "name": "Stream Deck Neo",
-      "manufacturer": "Elgato",
-      "modelNumber": null,
-      "category": [
-        "Technology",
-        "Streaming controls"
-      ],
-      "summary": "Eight-key shortcut controller with two touch points.",
-      "facts": {
-        "lcdKeys": 8,
-        "touchPoints": 2,
-        "connection": "USB-C 2.0",
-        "weightGrams": 210,
-        "dimensions": {
-          "width": 107,
-          "height": 78,
-          "depth": 26,
-          "unit": "mm",
-          "status": "manufacturer-published"
-        }
-      },
-      "sources": [
-        {
-          "label": "Elgato official product specifications",
-          "url": "https://www.elgato.com/uk/en/p/stream-deck-neo",
-          "accessed": "2026-12-29"
-        }
-      ],
-      "model": {
-        "format": "gltf",
-        "path": "./assets/models/technology/elgato-stream-deck-neo.gltf",
-        "thumbnail": null,
-        "geometryStatus": "representative",
-        "accuracy": "representative",
-        "dimensionsVerified": false,
-        "license": "Original procedural reference geometry",
-        "attribution": "Object Atlas; simplified reference geometry, not manufacturer CAD"
-      },
-      "tags": [
-        "creator",
-        "streaming",
-        "shortcut controller",
-        "USB-C"
-      ]
-    },
-    {
-      "id": "logitech-g502-x-wired",
-      "type": "product",
-      "name": "G502 X Wired Gaming Mouse",
-      "manufacturer": "Logitech G",
-      "modelNumber": "910-006139",
-      "category": [
-        "Technology",
-        "Mice"
-      ],
-      "summary": "Wired gaming mouse with HERO 25K sensor and LIGHTFORCE hybrid switches.",
-      "facts": {
-        "weightGrams": 89,
-        "sensor": "HERO 25K",
-        "switchTechnology": "LIGHTFORCE hybrid optical-mechanical",
-        "connection": "USB wired"
-      },
-      "sources": [
-        {
-          "label": "Logitech G UK official product specifications",
-          "url": "https://www.logitechg.com/en-gb/shop/p/g502-x-wired-lightforce.910-006139",
-          "accessed": "2026-12-29"
-        }
-      ],
-      "model": {
-        "format": "gltf",
-        "path": "./assets/models/technology/logitech-g502-x-wired.gltf",
-        "thumbnail": null,
-        "geometryStatus": "representative",
-        "accuracy": "representative",
-        "dimensionsVerified": false,
-        "license": "Original procedural reference geometry",
-        "attribution": "Object Atlas; simplified reference geometry, not manufacturer CAD"
-      },
-      "tags": [
-        "mouse",
-        "gaming",
-        "wired",
-        "Logitech G"
-      ]
-    },
-    {
-      "id": "sony-wh1000xm5",
-      "type": "product",
-      "name": "WH-1000XM5 Wireless Noise Cancelling Headphones",
-      "manufacturer": "Sony",
-      "modelNumber": "WH-1000XM5",
-      "category": [
-        "Technology",
-        "Audio equipment"
-      ],
-      "summary": "Over-ear wireless headphones with active noise cancelling and 30 mm dynamic drivers.",
-      "facts": {
-        "weight": "Approx. 250 g",
-        "driverUnit": "30 mm",
-        "bluetooth": "Version 5.2",
-        "batteryLife": "Up to 30 hours with noise cancelling on",
-        "frequencyResponse": "4 Hz–40,000 Hz (wired, JEITA)",
-        "dimensions": {
-          "status": "Not published in the cited specification page"
-        }
-      },
-      "sources": [
-        {
-          "label": "Sony UK — WH-1000XM5 specifications",
-          "url": "https://www.sony.co.uk/electronics/support/wireless-bluetooth-headphones/wh-1000xm5/specifications",
-          "accessed": "2026-12-29"
-        }
-      ],
-      "model": {
-        "format": "gltf",
-        "path": "./assets/models/technology/sony-wh1000xm5.gltf",
-        "thumbnail": null,
-        "geometryStatus": "representative",
-        "accuracy": "representative",
-        "dimensionsVerified": false,
-        "license": "Original procedural reference geometry",
-        "attribution": "Object Atlas; simplified silhouette, not Sony CAD"
-      },
-      "tags": [
-        "headphones",
-        "audio",
-        "wireless",
-        "noise cancelling"
-      ]
-    },
-    {
-      "id": "nintendo-switch-oled",
-      "type": "product",
-      "name": "Nintendo Switch — OLED Model",
-      "manufacturer": "Nintendo",
-      "modelNumber": "HEG-001",
-      "category": [
-        "Technology",
-        "Gaming consoles"
-      ],
-      "summary": "Hybrid handheld and TV console with a 7-inch OLED touchscreen and detachable Joy-Con controllers.",
-      "facts": {
-        "display": "7-inch OLED, 1280 × 720",
-        "internalStorage": "64 GB",
-        "weight": "Approx. 420 g with Joy-Con attached",
-        "wireless": "Wi-Fi 802.11 a/b/g/n/ac; Bluetooth 4.1",
-        "tvOutput": "Up to 1920 × 1080 at 60 fps",
-        "dimensions": {
-          "width": 242,
-          "height": 102,
-          "depth": 13.9,
-          "unit": "mm",
-          "status": "Manufacturer dimensions with Joy-Con attached"
-        }
-      },
-      "sources": [
-        {
-          "label": "Nintendo UK — Nintendo Switch OLED Model",
-          "url": "https://www.nintendo.com/en-gb/Hardware/Nintendo-Switch-Family/Nintendo-Switch-OLED-Model/Nintendo-Switch-OLED-Model-2000984.html",
-          "accessed": "2026-12-29"
-        }
-      ],
-      "model": {
-        "format": "gltf",
-        "path": "./assets/models/technology/nintendo-switch-oled.gltf",
-        "thumbnail": null,
-        "geometryStatus": "representative",
-        "accuracy": "representative",
-        "dimensionsVerified": false,
-        "license": "Original procedural reference geometry",
-        "attribution": "Object Atlas; simplified silhouette, not Nintendo CAD"
-      },
-      "tags": [
-        "console",
-        "handheld",
-        "gaming",
-        "OLED"
-      ]
-    },
-    {
-      "id": "apple-iphone-16",
-      "type": "product",
-      "name": "iPhone 16",
-      "manufacturer": "Apple",
-      "modelNumber": "A18 generation",
-      "category": [
-        "Technology",
-        "Phones"
-      ],
-      "summary": "6.1-inch OLED smartphone with aluminium design and A18 chip.",
-      "facts": {
-        "display": "6.1-inch Super Retina XDR OLED",
-        "chip": "A18",
-        "weight": "170 g",
-        "storageOptions": "128 GB, 256 GB, 512 GB",
-        "materials": "Aluminium design; Ceramic Shield front; colour-infused glass back",
-        "dimensions": {
-          "width": 71.6,
-          "height": 147.6,
-          "depth": 7.8,
-          "unit": "mm",
-          "status": "Manufacturer-published dimensions"
-        }
-      },
-      "sources": [
-        {
-          "label": "Apple UK — iPhone 16 technical specifications",
-          "url": "https://www.apple.com/uk/iphone-16/specs/",
-          "accessed": "2026-12-29"
-        }
-      ],
-      "model": {
-        "format": "gltf",
-        "path": "./assets/models/technology/apple-iphone-16.gltf",
-        "thumbnail": null,
-        "geometryStatus": "representative",
-        "accuracy": "representative",
-        "dimensionsVerified": false,
-        "license": "Original procedural reference geometry",
-        "attribution": "Object Atlas; simplified silhouette, not Apple CAD"
-      },
-      "tags": [
-        "smartphone",
-        "mobile",
-        "Apple",
-        "OLED"
-      ]
-    },
-    {
-      "id": "ikea-billy-80x28x106",
-      "type": "product",
-      "name": "BILLY Bookcase 80 × 28 × 106 cm",
-      "manufacturer": "IKEA",
-      "modelNumber": "302.638.44",
-      "category": [
-        "Home & Living",
-        "Furniture"
-      ],
-      "summary": "White, shallow bookcase with adjustable shelves; this entry identifies the 80 cm-wide, 106 cm-high variant.",
-      "facts": {
-        "designer": "Gillis Lundgren",
-        "materials": "Particleboard, paper foil, plastic edging; fibreboard back",
-        "shelfLoad": "Maximum 30 kg per shelf",
-        "dimensions": {
-          "width": 80,
-          "depth": 28,
-          "height": 106,
-          "unit": "cm",
-          "status": "Manufacturer-published dimensions"
-        }
-      },
-      "sources": [
-        {
-          "label": "IKEA UK — BILLY bookcase 80 × 28 × 106 cm",
-          "url": "https://www.ikea.com/gb/en/p/billy-bookcase-white-30263844/",
-          "accessed": "2026-12-29"
-        }
-      ],
-      "model": {
-        "format": "gltf",
-        "path": "./assets/models/home/ikea-billy-80x28x106.gltf",
-        "thumbnail": null,
-        "geometryStatus": "representative",
-        "accuracy": "representative",
-        "dimensionsVerified": false,
-        "license": "Original procedural reference geometry",
-        "attribution": "Object Atlas; simplified shelf geometry, not IKEA CAD"
-      },
-      "tags": [
-        "bookcase",
-        "shelving",
-        "furniture",
-        "storage"
-      ]
-    },
-    {
-      "id": "earths-moon",
-      "type": "natural-object",
-      "name": "Earth’s Moon",
-      "manufacturer": "Natural satellite",
-      "modelNumber": "—",
-      "category": [
-        "Science & Nature",
-        "Astronomy"
-      ],
-      "summary": "Earth’s only natural satellite: a rocky world shaped by ancient impacts and volcanic plains.",
-      "facts": {
-        "meanDiameter": "3,476 km",
-        "meanDistanceFromEarth": "384,400 km",
-        "surfaceGravity": "1.62 m/s² (about 0.165 g)",
-        "orbitalPeriod": "27.3 days (sidereal)",
-        "rotation": "Synchronous rotation; the same hemisphere generally faces Earth",
-        "surface": "Impact craters, ancient lava plains and polar water ice"
-      },
-      "sources": [
-        {
-          "label": "NASA — Moon Facts",
-          "url": "https://science.nasa.gov/moon/facts/",
-          "accessed": "2026-12-29"
-        },
-        {
-          "label": "NASA — Moon Fact Sheet",
-          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
-          "accessed": "2026-12-29"
-        }
-      ],
-      "model": {
-        "format": "gltf",
-        "path": "./assets/models/science/earths-moon.gltf",
-        "thumbnail": null,
-        "geometryStatus": "representative",
-        "accuracy": "representative",
-        "dimensionsVerified": false,
-        "license": "Original procedural reference geometry",
-        "attribution": "Object Atlas; smooth sphere, not terrain-accurate lunar data"
-      },
-      "tags": [
-        "moon",
-        "astronomy",
-        "space",
-        "satellite",
-        "lunar"
-      ]
-    },
-    {
-      "id": "quercus-robur",
-      "type": "natural-object",
-      "name": "English Oak",
-      "manufacturer": "Quercus robur",
-      "modelNumber": "Species profile",
-      "category": [
-        "Science & Nature",
-        "Plants"
-      ],
-      "summary": "A large deciduous tree native to Europe, recognised by lobed leaves and acorns.",
-      "facts": {
-        "scientificName": "Quercus robur",
-        "typicalMaximumHeight": "Up to about 40 m",
-        "crown": "Broad; mature trees can exceed 8 m in width",
-        "lifespan": "Can live for more than 1,000 years",
-        "ecology": "Provides habitat and food for many species"
-      },
-      "sources": [
-        {
-          "label": "Royal Botanic Gardens, Kew — Oak tree",
-          "url": "https://www.kew.org/plants/oak-tree",
-          "accessed": "2026-12-29"
-        },
-        {
-          "label": "Kew — Plants of the World Online: Quercus robur",
-          "url": "https://powo.science.kew.org/taxon/304293-2/general-information",
-          "accessed": "2026-12-29"
-        }
-      ],
-      "model": {
-        "format": "gltf",
-        "path": "./assets/models/science/english-oak.gltf",
-        "thumbnail": null,
-        "geometryStatus": "representative",
-        "accuracy": "representative",
-        "dimensionsVerified": false,
-        "license": "Original procedural reference geometry",
-        "attribution": "Object Atlas; stylised tree silhouette, not a botanical scan"
-      },
-      "tags": [
-        "tree",
-        "oak",
-        "plant",
-        "botany",
-        "acorn"
-      ]
-    },
-    {
-      "id": "red-fox-vulpes-vulpes",
-      "type": "natural-object",
-      "name": "Red Fox",
-      "manufacturer": "Vulpes vulpes",
-      "modelNumber": "Species profile",
-      "category": [
-        "Science & Nature",
-        "Animals"
-      ],
-      "summary": "A highly adaptable canid found in both urban and rural environments across the UK.",
-      "facts": {
-        "scientificName": "Vulpes vulpes",
-        "shoulderHeight": "Approximately 40 cm",
-        "typicalWeight": "About 5–8 kg",
-        "topSpeed": "Up to around 50 km/h",
-        "identification": "Pointed ears, rusty-red coat and bushy tail",
-        "habitat": "Urban and rural environments"
-      },
-      "sources": [
-        {
-          "label": "RSPCA — Foxes in the UK",
-          "url": "https://www.rspca.org.uk/adviceandwelfare/wildlife/foxes",
-          "accessed": "2026-12-29"
-        }
-      ],
-      "model": {
-        "format": "gltf",
-        "path": "./assets/models/science/red-fox.gltf",
-        "thumbnail": null,
-        "geometryStatus": "representative",
-        "accuracy": "representative",
-        "dimensionsVerified": false,
-        "license": "Original procedural reference geometry",
-        "attribution": "Object Atlas; stylised educational silhouette, not a photogrammetry scan"
-      },
-      "tags": [
-        "fox",
-        "mammal",
-        "wildlife",
-        "canid",
-        "UK"
-      ]
-    },
-    {
-      "id": "eiffel-tower",
-      "type": "structure",
-      "name": "Eiffel Tower",
-      "manufacturer": "Designed by Gustave Eiffel’s company",
-      "modelNumber": "Paris landmark",
-      "category": [
-        "Architecture & Structures",
-        "Towers"
-      ],
-      "summary": "The wrought-iron lattice tower built for the 1889 Exposition Universelle in Paris.",
-      "facts": {
-        "currentHeight": "330 m including antennas",
-        "inaugurated": "31 March 1889",
-        "originalHeight": "312 m at inauguration",
-        "material": "Wrought iron",
-        "location": "Paris, France"
-      },
-      "sources": [
-        {
-          "label": "Official Eiffel Tower website — Why does the Eiffel Tower change size?",
-          "url": "https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size",
-          "accessed": "2026-12-29"
-        }
-      ],
-      "model": {
-        "format": "gltf",
-        "path": "./assets/models/architecture/eiffel-tower.gltf",
-        "thumbnail": null,
-        "geometryStatus": "representative",
-        "accuracy": "representative",
-        "dimensionsVerified": false,
-        "license": "Original procedural reference geometry",
-        "attribution": "Object Atlas; simplified lattice silhouette, not engineering CAD"
-      },
-      "tags": [
-        "tower",
-        "Paris",
-        "architecture",
-        "iron",
-        "landmark"
-      ]
-    }
-  ],
+  "schemaVersion": 2,
+  "title": "Atlas",
+  "description": "A Wikipedia-style encyclopedia interface. Article content and images are retrieved live from Wikipedia and Wikimedia APIs.",
+  "contentProvider": "Wikipedia",
+  "contentApi": "https://en.wikipedia.org/w/api.php",
   "taxonomy": [
+    {
+      "name": "Science",
+      "subcategories": [
+        "Physics",
+        "Chemistry",
+        "Biology",
+        "Astronomy",
+        "Earth science",
+        "Mathematics",
+        "Medicine",
+        "Ecology"
+      ]
+    },
+    {
+      "name": "History",
+      "subcategories": [
+        "Ancient history",
+        "Medieval history",
+        "Modern history",
+        "World War I",
+        "World War II",
+        "British history",
+        "Archaeology",
+        "Historical figures"
+      ]
+    },
+    {
+      "name": "Geography",
+      "subcategories": [
+        "Countries",
+        "Cities",
+        "Rivers",
+        "Mountains",
+        "Oceans",
+        "Islands",
+        "Landmarks",
+        "National parks"
+      ]
+    },
     {
       "name": "Technology",
       "subcategories": [
         "Computers",
-        "PC cases",
-        "Processors",
-        "Graphics cards",
-        "Motherboards",
-        "Memory",
-        "Storage",
-        "Power supplies",
-        "Cooling",
-        "Monitors",
-        "Laptops",
-        "Tablets",
-        "Phones",
-        "Cameras",
-        "Audio equipment",
-        "Printers",
-        "Networking",
-        "Smart home",
-        "Peripherals",
-        "Keyboards",
-        "Mice",
-        "Controllers",
-        "Displays",
-        "Gaming consoles"
+        "Artificial intelligence",
+        "Internet",
+        "Engineering",
+        "Electronics",
+        "Robotics",
+        "Transport technology"
       ]
     },
     {
-      "name": "Vehicles & Transport",
+      "name": "Nature",
       "subcategories": [
-        "Cars",
-        "Motorcycles",
-        "Bicycles",
-        "Trucks",
-        "Buses",
-        "Trains",
-        "Aircraft",
-        "Boats",
-        "Ships",
-        "Electric vehicles",
-        "Engines",
-        "Vehicle components"
+        "Mammals",
+        "Birds",
+        "Reptiles",
+        "Insects",
+        "Marine life",
+        "Trees",
+        "Flowers",
+        "Habitats"
       ]
     },
     {
-      "name": "Home & Living",
+      "name": "People",
       "subcategories": [
-        "Furniture",
-        "Lighting",
-        "Kitchen appliances",
-        "Laundry appliances",
-        "Heating & cooling",
-        "Bathroom fixtures",
-        "Cookware",
-        "Tableware",
-        "Home electronics",
-        "Cleaning equipment",
-        "Garden equipment"
+        "Scientists",
+        "Inventors",
+        "Artists",
+        "Writers",
+        "Explorers",
+        "Leaders",
+        "Athletes"
       ]
     },
     {
-      "name": "Tools & Machinery",
+      "name": "Culture",
       "subcategories": [
-        "Hand tools",
-        "Power tools",
-        "Workshop machines",
-        "Construction equipment",
-        "Agricultural machinery",
-        "Industrial robots",
-        "Measuring instruments",
-        "Safety equipment"
+        "Books",
+        "Films",
+        "Music",
+        "Art movements",
+        "Architecture",
+        "Languages",
+        "Mythology"
       ]
     },
     {
-      "name": "Science & Nature",
+      "name": "Space",
       "subcategories": [
-        "Animals",
-        "Plants",
-        "Minerals",
-        "Rocks",
-        "Fossils",
-        "Microscopes",
-        "Laboratory equipment",
-        "Astronomy",
-        "Weather instruments"
+        "Planets",
+        "Moons",
+        "Stars",
+        "Galaxies",
+        "Space exploration",
+        "Spacecraft",
+        "Astronomy missions"
       ]
     },
     {
-      "name": "Architecture & Structures",
+      "name": "Society",
       "subcategories": [
-        "Buildings",
-        "Bridges",
-        "Towers",
-        "Monuments",
-        "Building materials",
-        "Architectural details"
+        "Law",
+        "Economics",
+        "Education",
+        "Politics",
+        "Religion",
+        "Philosophy",
+        "Languages"
       ]
     },
     {
-      "name": "Sports & Outdoors",
+      "name": "Sports",
       "subcategories": [
-        "Fitness equipment",
-        "Sports equipment",
-        "Camping gear",
-        "Outdoor clothing",
-        "Water sports",
-        "Winter sports",
-        "Climbing equipment"
+        "Football",
+        "Cricket",
+        "Tennis",
+        "Basketball",
+        "Olympic sports",
+        "Motorsport",
+        "Athletics"
       ]
     },
     {
-      "name": "Fashion & Accessories",
+      "name": "Food",
       "subcategories": [
+        "Ingredients",
+        "Dishes",
+        "Cooking techniques",
+        "Food history",
+        "Agriculture",
+        "Nutrition"
+      ]
+    },
+    {
+      "name": "Everyday objects",
+      "subcategories": [
+        "Household items",
+        "Tools",
+        "Materials",
         "Clothing",
-        "Footwear",
-        "Watches",
-        "Jewellery",
-        "Bags",
-        "Eyewear",
-        "Wearable technology"
-      ]
-    },
-    {
-      "name": "Arts & Collectibles",
-      "subcategories": [
         "Musical instruments",
-        "Art objects",
-        "Sculptures",
-        "Coins",
-        "Stamps",
-        "Antiques",
-        "Design objects",
-        "Toys & models"
-      ]
-    },
-    {
-      "name": "Food & Packaging",
-      "subcategories": [
-        "Food products",
-        "Beverage containers",
-        "Packaging",
-        "Kitchen tools",
-        "Food production equipment"
-      ]
-    },
-    {
-      "name": "Infrastructure",
-      "subcategories": [
-        "Power generation",
-        "Electrical equipment",
-        "Water systems",
-        "Telecommunications",
-        "Road infrastructure",
-        "Rail infrastructure",
-        "Public utilities"
-      ]
-    },
-    {
-      "name": "Materials",
-      "subcategories": [
-        "Metals",
-        "Polymers",
-        "Wood",
-        "Glass",
-        "Ceramics",
-        "Composites",
-        "Textiles",
-        "Paper & board"
+        "Vehicles",
+        "Inventions"
       ]
     }
   ]
