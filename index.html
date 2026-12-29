@@ -422,7 +422,7 @@ function savePcProfile(){
  if(!ids[0]||!ids[1]){document.getElementById('studio-pc-status').textContent='Choose at least a processor and graphics card.';return}
  const parts=ids.map(id=>CATALOGUE.find(p=>p.id===id)).filter(Boolean);
  const p={id:crypto.randomUUID(),name:document.getElementById('studio-pc-name').value.trim()||'My PC',caseStyle:document.getElementById('studio-case').value,details:{gpu:document.getElementById('studio-gpu-detail').value.trim(),ramCapacity:document.getElementById('studio-ram-capacity').value.trim(),ramSpeed:document.getElementById('studio-ram-speed').value.trim(),storage:document.getElementById('studio-storage-detail').value.trim()},parts};
- data.pcs.push(p);selectedPcId=p.id;data.selectedPcId=p.id;localStorage.setItem(KEY,JSON.stringify(data));renderStudio();
+ data.pcs.push(p);data.gear.push({id:crypto.randomUUID(),pcProfileId:p.id,name:p.name,category:'PC / Console',price:null,role:'Gaming & creating',connector:null,portRole:null,specs:pcSpecs(p)});selectedPcId=p.id;data.selectedPcId=p.id;save();
  document.getElementById('studio-pc-status').textContent='Saved '+p.name+' with '+parts.length+' catalogue selections.';
 }
 function selectPcProfile(id){selectedPcId=id;data.selectedPcId=id;localStorage.setItem(KEY,JSON.stringify(data));renderStudio()}
