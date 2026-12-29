@@ -1,16 +1,16 @@
 {
-  "name": "RigRoute — Setup Planner",
-  "short_name": "RigRoute",
-  "description": "Plan, build, optimise and upgrade your gaming and creator setup.",
+  "name": "Object Atlas — The world, in detail",
+  "short_name": "Object Atlas",
+  "description": "A reference encyclopedia for real-world products, objects, specifications and verified 3D models.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#090b12",
-  "theme_color": "#090b12",
+  "background_color": "#101317",
+  "theme_color": "#101317",
   "categories": [
-    "productivity",
-    "utilities"
+    "education",
+    "reference"
   ],
   "icons": [
     {
