@@ -61,3 +61,7 @@ The Compare equipment panel now lets users choose from either their saved invent
 ## Additional peripherals in the catalogue
 
 The starter catalogue also includes the Logitech G502 X wired gaming mouse and Elgato Wave:3 MK.2 USB microphone. Their manufacturer source links and check dates are shown in the app. The comparison parser recognises additional peripheral and microphone fields such as weight, sensor, switch type, capsule, polar pattern, bit depth, sample rate, frequency response and connection. This remains a comparison of listed specifications, not a quality score or compatibility guarantee.
+
+## Inventory-linked build route
+
+The Build & plan page can generate a checklist based on the saved setup type, priority, target budget and inventory categories. It shows which core areas are already represented and which may be worth reviewing. Missing categories are prompts, not automatic purchase recommendations; the target budget is displayed separately and is not reduced by the estimated value of existing equipment. The route is generated locally from the user's saved data.
