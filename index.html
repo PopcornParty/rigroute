@@ -33,6 +33,7 @@
 const KEY='rigroute-v1';
 const defaults={gear:[],upgrades:[],plan:null,checks:[],notes:'',connections:[]};
 let data={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};
+data.connections=data.connections||[];
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
 function money(n){return new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(n||0)}
 function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+page));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.getElementById('crumb').textContent=({overview:'Overview','my-setup':'My setup',build:'Build & plan',upgrades:'Upgrade route',optimise:'Optimise',connections:'Connections'})[page];window.scrollTo({top:0,behavior:'smooth'})}
