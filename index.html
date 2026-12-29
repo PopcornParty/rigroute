@@ -90,7 +90,7 @@ body{background:#090d13;color:var(--text)}.sidebar{background:#0c121a;border-col
 <div class="card"><div class="cardhead"><h2>PC builder</h2><span class="small muted">Catalogue components</span></div>
 <div class="formgrid">
 <div class="field"><label>PC name</label><input id="studio-pc-name" value="My gaming PC"></div>
-<div class="field"><label>Processor</label><select id="studio-cpu"></select></div>
+<div class="field"><label>Processor</label><select id="studio-cpu"></select></div><div class="field"><label>Motherboard</label><select id="studio-board"></select></div><div class="field"><label>Power supply</label><select id="studio-psu"></select></div><div class="field"><label>Case model</label><select id="studio-case-product"></select></div>
 <div class="field"><label>Graphics card</label><select id="studio-gpu"></select></div>
 <div class="field"><label>Memory</label><select id="studio-ram"></select></div>
 <div class="field"><label>Storage</label><select id="studio-storage"></select></div>
@@ -415,7 +415,7 @@ let studioView='2d';
 data.pcs=data.pcs||[];
 let selectedPcId=data.selectedPcId||null;
 function fillPcSelectors(){
- const groups=[['studio-cpu',p=>/processor/i.test(p.kind)],['studio-gpu',p=>/graphics card/i.test(p.kind)],['studio-ram',p=>/memory/i.test(p.kind)],['studio-storage',p=>/storage/i.test(p.kind)]];
+ const groups=[['studio-cpu',p=>/processor/i.test(p.kind)],['studio-gpu',p=>/graphics card/i.test(p.kind)],['studio-ram',p=>/memory/i.test(p.kind)],['studio-storage',p=>/storage/i.test(p.kind)],['studio-board',p=>/motherboard/i.test(p.kind)],['studio-psu',p=>/power supply/i.test(p.kind)],['studio-case-product',p=>/^case$/i.test(p.kind)]];
  groups.forEach(([id,test])=>{const el=document.getElementById(id);if(!el)return;const old=el.value;el.innerHTML='<option value="">Choose product</option>'+CATALOGUE.filter(test).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');if([...el.options].some(o=>o.value===old))el.value=old});
 }
 function loadKnownPc(){
@@ -426,7 +426,7 @@ function loadKnownPc(){
 function pcSpecs(p){const base=p.parts.map(x=>x.kind+': '+x.name);if(p.details?.gpu)base.push('Exact GPU: '+p.details.gpu);if(p.details?.ramCapacity||p.details?.ramSpeed)base.push('Memory: '+[p.details.ramCapacity,p.details.ramSpeed].filter(Boolean).join(' '));if(p.details?.storage)base.push('Exact storage: '+p.details.storage);return base.join(' · ')}
 function currentPc(){return data.pcs.find(p=>p.id===selectedPcId)||data.pcs[data.pcs.length-1]||null}
 function savePcProfile(){
- const ids=['studio-cpu','studio-gpu','studio-ram','studio-storage'].map(id=>document.getElementById(id).value);
+ const ids=['studio-cpu','studio-gpu','studio-ram','studio-storage','studio-board','studio-psu','studio-case-product'].map(id=>document.getElementById(id).value);
  if(!ids[0]||!ids[1]){document.getElementById('studio-pc-status').textContent='Choose at least a processor and graphics card.';return}
  const parts=ids.map(id=>CATALOGUE.find(p=>p.id===id)).filter(Boolean);
  const p={id:crypto.randomUUID(),name:document.getElementById('studio-pc-name').value.trim()||'My PC',caseStyle:document.getElementById('studio-case').value,details:{gpu:document.getElementById('studio-gpu-detail').value.trim(),ramCapacity:document.getElementById('studio-ram-capacity').value.trim(),ramSpeed:document.getElementById('studio-ram-speed').value.trim(),storage:document.getElementById('studio-storage-detail').value.trim()},parts};
