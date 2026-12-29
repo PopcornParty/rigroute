@@ -185,10 +185,10 @@ const KEY='rigroute-v1';
 const defaults={gear:[],upgrades:[],plan:null,checks:[],notes:'',connections:[],room:[]};
 let data={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};
 data.connections=data.connections||[];
-data.room=data.room||[];
+data.room=data.room||[];data.pcs=data.pcs||[];
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
 function money(n){return new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(n||0)}
-function go(page){if(page==='catalogue')renderCatalogue();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+page));document.querySelectorAll('.nav button').forEach(x=>{const active=x.dataset.page===page;x.classList.toggle('active',active);if(active&&window.matchMedia('(max-width:900px)').matches)x.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})});document.getElementById('crumb').textContent=({overview:'Overview','my-setup':'My setup',build:'Build & plan',upgrades:'Upgrade route',optimise:'Optimise',connections:'Connections',designer:'Room designer',catalogue:'Gear catalogue'})[page];window.scrollTo({top:0,behavior:'smooth'})}
+function go(page){if(page==='catalogue')renderCatalogue();if(page==='designer')renderStudio();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+page));document.querySelectorAll('.nav button').forEach(x=>{const active=x.dataset.page===page;x.classList.toggle('active',active);if(active&&window.matchMedia('(max-width:900px)').matches)x.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})});document.getElementById('crumb').textContent=({overview:'Overview','my-setup':'My setup',build:'Build & plan',upgrades:'Upgrade route',optimise:'Optimise',connections:'Connections',designer:'Room designer',catalogue:'Gear catalogue'})[page];window.scrollTo({top:0,behavior:'smooth'})}
 document.getElementById('inventory-search').addEventListener('input',()=>{const el=document.getElementById('inventory');if(el)render()});document.getElementById('inventory-category').addEventListener('change',()=>render());
 document.getElementById('catalogue-search').addEventListener('input',renderCatalogue);document.getElementById('catalogue-category').addEventListener('change',renderCatalogue);document.getElementById('catalogue-sort').addEventListener('change',renderCatalogue);
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
@@ -277,7 +277,7 @@ document.getElementById('generate-build-route').addEventListener('click',generat
 document.getElementById('plan-form').addEventListener('submit',e=>{e.preventDefault();data.plan={type:document.getElementById('plan-type').value,budget:Number(document.getElementById('plan-budget').value)||0,priority:document.getElementById('plan-priority').value,notes:document.getElementById('plan-notes').value.trim()};document.getElementById('plan-status').textContent='Setup brief saved.';save()});
 document.getElementById('save-notes').addEventListener('click',()=>{data.notes=document.getElementById('opt-notes').value;localStorage.setItem(KEY,JSON.stringify(data));document.getElementById('notes-status').textContent='Saved.'});
 function removeItem(type,id){data[type]=data[type].filter(x=>x.id!==id);save()}
-function render(){renderRoom();renderCompareOptions();renderPcOptions();const count=data.gear.length,total=data.gear.reduce((s,x)=>s+(x.price||0),0),covered=new Set(data.gear.map(x=>x.category));document.getElementById('stat-items').textContent=count;document.getElementById('stat-value').textContent=money(total);document.getElementById('stat-upgrades').textContent=data.upgrades.length;const cats=['PC / Console','Monitor / Display','Keyboard / Mouse','Audio','Camera','Streaming','Desk / Furniture','Lighting'];const complete=cats.filter(x=>covered.has(x)).length;document.getElementById('stat-complete').textContent=Math.round(complete/cats.length*100)+'%';document.getElementById('inventory-count').textContent=count+' item'+(count===1?'':'s');document.getElementById('gear-options').innerHTML=data.gear.map(x=>'<option value="'+esc(x.name)+'">').join('');
+function render(){renderRoom();renderStudio();renderCompareOptions();renderPcOptions();const count=data.gear.length,total=data.gear.reduce((s,x)=>s+(x.price||0),0),covered=new Set(data.gear.map(x=>x.category));document.getElementById('stat-items').textContent=count;document.getElementById('stat-value').textContent=money(total);document.getElementById('stat-upgrades').textContent=data.upgrades.length;const cats=['PC / Console','Monitor / Display','Keyboard / Mouse','Audio','Camera','Streaming','Desk / Furniture','Lighting'];const complete=cats.filter(x=>covered.has(x)).length;document.getElementById('stat-complete').textContent=Math.round(complete/cats.length*100)+'%';document.getElementById('inventory-count').textContent=count+' item'+(count===1?'':'s');document.getElementById('gear-options').innerHTML=data.gear.map(x=>'<option value="'+esc(x.name)+'">').join('');
 const query=(document.getElementById('inventory-search')?.value||'').trim().toLowerCase(),category=document.getElementById('inventory-category')?.value||'';const filteredGear=data.gear.filter(x=>(!category||x.category===category)&&(!query||[x.name,x.category,x.role,x.specs].join(' ').toLowerCase().includes(query)));const rows=filteredGear.map(x=>'<div class="item"><div class="deviceicon">▣</div><div class="grow"><b>'+esc(x.name)+'</b><small>'+esc(x.category)+' · '+esc(x.role)+(x.specs?' · '+esc(x.specs):'')+'</small></div><span class="tag">'+(x.price===null?'No price':money(x.price))+'</span><button class="delete" aria-label="Remove '+esc(x.name)+'" onclick="removeItem(\'gear\',\''+x.id+'\')">×</button></div>').join('');document.getElementById('inventory-count').textContent=filteredGear.length+' of '+data.gear.length+' items';document.getElementById('inventory').innerHTML=rows||'<div class="blank">'+(data.gear.length?'No equipment matches that search.':'Nothing here yet. Add your first piece of equipment above.')+'</div>';
 document.getElementById('overview-items').innerHTML=data.gear.slice(0,4).map(x=>'<div class="setup-row"><div class="deviceicon">▣</div><div class="deviceinfo"><b>'+esc(x.name)+'</b><span>'+esc(x.category)+'</span></div><span class="tag">'+(x.price===null?'Tracked':money(x.price))+'</span></div>').join('')||'Your setup starts here.<br>Add your PC, console, monitor, audio and creator gear to build your workspace profile.';
 document.getElementById('coverage').innerHTML=cats.map(x=>'<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #222a3a;font-size:12px"><span class="muted">'+x+'</span><span style="color:'+(covered.has(x)?'var(--good)':'#6e7890')+'">'+(covered.has(x)?'✓ Added':'Not added')+'</span></div>').join('');
@@ -294,7 +294,7 @@ function moveRoomObject(dx,dy){const o=data.room.find(x=>x.id===selectedRoomId);
 function rotateRoomObject(){const o=data.room.find(x=>x.id===selectedRoomId);if(!o)return;const w=o.h,h=o.w;if(roomFits(o.x,o.y,w,h,o.id)){o.w=w;o.h=h;save()}}
 function deleteRoomObject(){if(!selectedRoomId)return;data.room=data.room.filter(x=>x.id!==selectedRoomId);selectedRoomId=null;save()}
 function clearRoom(){if(!data.room.length)return;if(!confirm('Clear every object from this room plan?'))return;data.room=[];selectedRoomId=null;save()}
-function selectRoomObject(id){selectedRoomId=id;renderRoom()}
+function selectRoomObject(id){selectedRoomId=id;renderRoom();if(studioView==='3d')renderStudioScene()}
 function renderRoom(){const grid=document.getElementById('room-grid');if(!grid)return;grid.innerHTML=Array.from({length:48},(_,i)=>'<div class="room-tile" style="grid-column:'+(i%8+1)+';grid-row:'+(Math.floor(i/8)+1)+'"></div>').join('');data.room.forEach(o=>{const el=document.createElement('button');el.className='room-object'+(o.id===selectedRoomId?' selected':'');el.style.gridColumn=(o.x+1)+' / span '+o.w;el.style.gridRow=(o.y+1)+' / span '+o.h;el.innerHTML='<span class="obj-icon">'+esc(o.icon)+'</span>'+esc(o.name)+'<small>'+(o.x+1)+', '+(o.y+1)+'</small>';el.onclick=()=>selectRoomObject(o.id);grid.appendChild(el)});document.getElementById('room-count').textContent=data.room.length+' objects';document.getElementById('room-palette').innerHTML=roomTypes.map(t=>'<button onclick="addRoomObject(\''+t.type+'\')"><span>'+t.icon+'</span>'+t.name+'</button>').join('');const o=data.room.find(x=>x.id===selectedRoomId);document.getElementById('selected-object').innerHTML=o?'<b style="color:var(--text)">'+esc(o.icon)+' '+esc(o.name)+'</b><br>Position: '+(o.x+1)+', '+(o.y+1)+'<br>Size: '+o.w+' × '+o.h+' tiles':'Select an object on the plan to move or edit it.'}
 
 const SPEC_FIELDS=['CPU','GPU','RAM','Memory','Storage','SSD','HDD','Resolution','Refresh rate','Screen size','Capacity'];
@@ -399,6 +399,64 @@ function compareGear(){
 function removeConnection(id){data.connections=data.connections.filter(x=>x.id!==id);save()}
 function toggleCheck(i,on){data.checks=on?[...new Set([...data.checks,i])]:data.checks.filter(x=>x!==i);save()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+let studioView='2d';
+data.pcs=data.pcs||[];
+let selectedPcId=data.selectedPcId||null;
+function fillPcSelectors(){
+ const groups=[['studio-cpu',p=>/processor/i.test(p.kind)],['studio-gpu',p=>/graphics card/i.test(p.kind)],['studio-ram',p=>/memory/i.test(p.kind)],['studio-storage',p=>/storage/i.test(p.kind)]];
+ groups.forEach(([id,test])=>{const el=document.getElementById(id);if(!el)return;const old=el.value;el.innerHTML='<option value="">Choose product</option>'+CATALOGUE.filter(test).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');if([...el.options].some(o=>o.value===old))el.value=old});
+}
+function loadKnownPc(){
+ document.getElementById('studio-pc-name').value='My gaming PC';
+ [['studio-cpu','ryzen 5 5600'],['studio-gpu','rtx 5060'],['studio-ram','kingston fury beast ddr4'],['studio-storage','kingston nv3 1tb']].forEach(([id,q])=>{const p=CATALOGUE.find(x=>x.name.toLowerCase().includes(q));if(p)document.getElementById(id).value=p.id});
+ document.getElementById('studio-pc-status').textContent='Example profile filled from catalogue products. Check the exact RAM kit and storage part number before saving.';
+}
+function pcSpecs(p){return p.parts.map(x=>x.kind+': '+x.name).join(' · ')}
+function currentPc(){return data.pcs.find(p=>p.id===selectedPcId)||data.pcs[data.pcs.length-1]||null}
+function savePcProfile(){
+ const ids=['studio-cpu','studio-gpu','studio-ram','studio-storage'].map(id=>document.getElementById(id).value);
+ if(!ids[0]||!ids[1]){document.getElementById('studio-pc-status').textContent='Choose at least a processor and graphics card.';return}
+ const parts=ids.map(id=>CATALOGUE.find(p=>p.id===id)).filter(Boolean);
+ const p={id:crypto.randomUUID(),name:document.getElementById('studio-pc-name').value.trim()||'My PC',caseStyle:document.getElementById('studio-case').value,parts};
+ data.pcs.push(p);selectedPcId=p.id;data.selectedPcId=p.id;localStorage.setItem(KEY,JSON.stringify(data));renderStudio();
+ document.getElementById('studio-pc-status').textContent='Saved '+p.name+' with '+parts.length+' catalogue selections.';
+}
+function selectPcProfile(id){selectedPcId=id;data.selectedPcId=id;localStorage.setItem(KEY,JSON.stringify(data));renderStudio()}
+function renderPcModel(){
+ const p=currentPc(),el=document.getElementById('pc-model-preview'),spec=document.getElementById('pc-model-specs');if(!el||!spec)return;
+ if(!p){el.textContent='Save a PC profile to preview it.';spec.textContent='Selected components will appear here.';return}
+ el.innerHTML='<div class="pc-tower '+(p.caseStyle==='White mid-tower'?'white':'')+'"><div class="pc-glass"><div class="pc-chip"></div><div class="pc-ram"></div><div class="pc-gpu"></div></div></div>';
+ spec.innerHTML='<b style="color:var(--text)">'+esc(p.name)+'</b><br>'+esc(pcSpecs(p))+'<br><span class="muted">Component identity and specifications use catalogue records. Internal geometry is illustrative, not a dimension-accurate CAD model.</span>';
+}
+function placeSelectedPc(){
+ const p=currentPc();if(!p){document.getElementById('studio-pc-status').textContent='Save a PC profile first.';return}
+ let o=data.room.find(x=>x.pcId===p.id);if(o){selectedRoomId=o.id;setStudioView('2d');renderRoom();return}
+ let spot=null;for(let y=0;y<5&&!spot;y++)for(let x=0;x<8&&!spot;x++)if(roomFits(x,y,1,2))spot={x,y};
+ if(!spot){document.getElementById('studio-pc-status').textContent='No free room space. Move or remove an object first.';return}
+ o={id:crypto.randomUUID(),type:'pc',pcId:p.id,name:p.name,icon:'PC',x:spot.x,y:spot.y,w:1,h:2};data.room.push(o);selectedRoomId=o.id;save();setStudioView('2d');
+}
+function setStudioView(v){
+ studioView=v;document.getElementById('studio-2d').hidden=v!=='2d';document.getElementById('studio-3d').hidden=v!=='3d';
+ document.getElementById('view-2d').classList.toggle('active',v==='2d');document.getElementById('view-3d').classList.toggle('active',v==='3d');
+ if(v==='3d')renderStudioScene();
+}
+function renderStudioScene(){
+ const el=document.getElementById('studio-scene');if(!el)return;el.innerHTML='';
+ data.room.forEach(o=>{
+  const p=o.pcId?data.pcs.find(x=>x.id===o.pcId):null,btn=document.createElement('button');
+  btn.type='button';btn.className='scene-object '+(p?'scene-pc':'')+(o.id===selectedRoomId?' selected':'');
+  btn.style.left=(o.x*81)+'px';btn.style.top=(o.y*81)+'px';btn.style.width=(o.w*81-8)+'px';btn.style.height=(o.h*81-8)+'px';
+  const label=document.createElement('span');label.className='scene-label';label.textContent=p?p.name:o.name;btn.appendChild(label);
+  btn.addEventListener('click',()=>selectRoomObject(o.id));el.appendChild(btn);
+ });
+}
+function renderStudio(){
+ fillPcSelectors();renderPcModel();
+ const list=document.getElementById('studio-pc-list');if(list)list.innerHTML=data.pcs.map(p=>'<div class="pc-profile-row"><div class="grow"><b>'+esc(p.name)+'</b><small>'+esc(pcSpecs(p))+'</small></div><button class="btn '+(p.id===selectedPcId?'primary':'')+'" onclick="selectPcProfile(\''+p.id+'\')">'+(p.id===selectedPcId?'Selected':'Select')+'</button></div>').join('')||'<div class="small muted">No saved PC profiles yet.</div>';
+ if(studioView==='3d')renderStudioScene();
+}
+
 render();
 if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}))}
 </script></body></html>
