@@ -127,10 +127,63 @@ document.getElementById('inventory-search').addEventListener('input',()=>{const 
 document.getElementById('catalogue-search').addEventListener('input',renderCatalogue);document.getElementById('catalogue-category').addEventListener('change',renderCatalogue);document.getElementById('catalogue-sort').addEventListener('change',renderCatalogue);
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
 document.getElementById('gear-form').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('gear-name').value.trim();const price=document.getElementById('gear-price').value;data.gear.push({id:crypto.randomUUID(),name,category:document.getElementById('gear-category').value,price:price===''?null:Number(price),role:document.getElementById('gear-role').value,connector:document.getElementById('gear-connector').value||null,portRole:document.getElementById('gear-port-role').value||null,specs:document.getElementById('gear-specs').value.trim()});e.target.reset();save()});
-function applyGearDefaults(side){const name=document.getElementById('conn-'+side).value.trim();const gear=data.gear.find(x=>x.name.toLowerCase()===name.toLowerCase());if(!gear)return;if(gear.connector)document.getElementById('conn-'+side+'-type').value=gear.connector;if(gear.portRole)document.getElementById('conn-'+side+'-role').value=gear.portRole}
+// Exact-model port facts are recorded only where the linked manufacturer specifications identify them.
+const KNOWN_PORTS={
+ 'dell-g2724d':[{type:'HDMI',role:'in'},{type:'DisplayPort',role:'in'}],
+ 'asus-tuf-vg27aq3a':[{type:'HDMI',role:'in'},{type:'DisplayPort',role:'in'}],
+ 'elgato-hd60-x':[{type:'HDMI',role:'in'},{type:'HDMI',role:'out'},{type:'USB-C',role:'in'}],
+ 'elgato-wave-3-mk2':[{type:'USB-C',role:'in'},{type:'3.5mm audio',role:'out'}],
+ 'elgato-stream-deck-neo':[{type:'USB-C',role:'in'}]
+};
+function findKnownDevice(name){
+ const gear=data.gear.find(x=>x.name.toLowerCase()===name.trim().toLowerCase());
+ const product=gear?.catalogueId?CATALOGUE.find(p=>p.id===gear.catalogueId):CATALOGUE.find(p=>p.name.toLowerCase()===name.trim().toLowerCase());
+ if(!product)return null;
+ const ports=KNOWN_PORTS[product.id];
+ return ports?{product,ports}:null;
+}
+function applyGearDefaults(side){
+ const name=document.getElementById('conn-'+side).value.trim();
+ const gear=data.gear.find(x=>x.name.toLowerCase()===name.toLowerCase());
+ if(gear?.connector){document.getElementById('conn-'+side+'-type').value=gear.connector;if(gear.portRole)document.getElementById('conn-'+side+'-role').value=gear.portRole}
+ const known=findKnownDevice(name);
+ if(known&&known.ports.length===1){
+  document.getElementById('conn-'+side+'-type').value=known.ports[0].type;
+  document.getElementById('conn-'+side+'-role').value=known.ports[0].role;
+ }
+}
 document.getElementById('conn-a').addEventListener('change',()=>applyGearDefaults('a'));
 document.getElementById('conn-b').addEventListener('change',()=>applyGearDefaults('b'));
-document.getElementById('connection-form').addEventListener('submit',e=>{e.preventDefault();const a=document.getElementById('conn-a').value.trim(),b=document.getElementById('conn-b').value.trim(),at=document.getElementById('conn-a-type').value,bt=document.getElementById('conn-b-type').value,ar=document.getElementById('conn-a-role').value,br=document.getElementById('conn-b-role').value;const match=at===bt;const direction=(ar==='out'&&br==='in')||(ar==='in'&&br==='out')||ar==='both'||br==='both';let status='bad',title='No direct match identified',detail='The connector types differ. You may need a specific adapter or a different connection method; do not assume a generic adapter will work.';if(match&&direction){status='good';title='Basic connector match';detail='The connector names match and the selected port roles are compatible. This is only a basic physical/signal-direction check, not proof that the devices support the same features.'}else if(match&&!direction){status='warn';title='Connector matches, but check port roles';detail='The connector names match, but both ends are set to the same one-way role. Check the manuals to confirm which device sends and which receives the signal.'}const item={id:crypto.randomUUID(),a,b,at,bt,ar,br,status,title,detail};data.connections.unshift(item);document.getElementById('connection-result').innerHTML='<div class="result '+status+'"><strong>'+title+'</strong><span class="small">'+detail+'</span></div>';e.target.reset();document.getElementById('conn-a-role').value='out';document.getElementById('conn-b-role').value='in';save()});
+document.getElementById('connection-form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const a=document.getElementById('conn-a').value.trim(),b=document.getElementById('conn-b').value.trim(),at=document.getElementById('conn-a-type').value,bt=document.getElementById('conn-b-type').value,ar=document.getElementById('conn-a-role').value,br=document.getElementById('conn-b-role').value;
+ const match=at===bt,direction=(ar==='out'&&br==='in')||(ar==='in'&&br==='out')||ar==='both'||br==='both';
+ const ka=findKnownDevice(a),kb=findKnownDevice(b);
+ const portA=ka?.ports.find(p=>p.type===at),portB=kb?.ports.find(p=>p.type===bt);
+ let status='warn',title='Needs a closer check',detail='';
+ if(ka&&!portA||kb&&!portB){
+  title='Selected connector is not listed for this catalogue model';
+  detail='At least one selected connector does not appear in the known manufacturer port list for that exact catalogue model. Recheck the product page, selected model and any adapter before proceeding.';
+ }else if(!match){
+  title='Different connector types selected';
+  detail='These are not the same connector type. A specific adapter, cable or alternate port may exist, but this checker cannot confirm that route. Do not assume a generic adapter will work.';
+ }else if(!direction){
+  title='Connector matches, but port roles need checking';
+  detail='Both ends are set to the same one-way role. Check which device sends and which receives the signal.';
+ }else if(ka&&kb&&portA&&portB&&((portA.role!=='both'&&portA.role!==ar)||(portB.role!=='both'&&portB.role!==br))){
+  title='Port role differs from the known model profile';
+  detail='The selected role does not agree with the manufacturer port role recorded for at least one exact catalogue model. Recheck the device port and cable direction.';
+ }else{
+  status='good';title='Basic connector and direction match';
+  detail='The selected connector names and signal directions line up. This is not proof of feature support, bandwidth, resolution, refresh rate, power delivery, cable capability or adapter compatibility.';
+  if(!ka||!kb)detail+=' At least one device has no exact-model port profile here, so its port details remain user-confirmed.';
+ }
+ const sources=[ka?.product,kb?.product].filter(Boolean).map(p=>'<a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+esc(p.name)+' manufacturer specs ↗</a>');
+ const item={id:crypto.randomUUID(),a,b,at,bt,ar,br,status,title,detail};
+ data.connections.unshift(item);
+ document.getElementById('connection-result').innerHTML='<div class="result '+status+'"><strong>'+title+'</strong><span class="small">'+detail+'</span>'+(sources.length?'<div class="small" style="margin-top:8px">'+sources.join(' · ')+'</div>':'')+'</div>';
+ e.target.reset();document.getElementById('conn-a-role').value='out';document.getElementById('conn-b-role').value='in';save();
+});
 document.getElementById('save-upgrade-budget').addEventListener('click',()=>{data.plan=data.plan||{type:'Gaming & creator hybrid',priority:'Balanced experience',notes:''};const v=document.getElementById('upgrade-budget').value;data.plan.budget=v===''?0:Number(v);save()});
 document.getElementById('upgrade-form').addEventListener('submit',e=>{e.preventDefault();data.upgrades.push({id:crypto.randomUUID(),name:document.getElementById('upgrade-name').value.trim(),cost:document.getElementById('upgrade-cost').value===''?null:Number(document.getElementById('upgrade-cost').value),priority:document.getElementById('upgrade-priority').value,status:'Considering',reason:document.getElementById('upgrade-reason').value.trim()});e.target.reset();save()});
 function generateBuildRoute(){
