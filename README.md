@@ -9,7 +9,9 @@
 - Setup coverage overview and tracked equipment value
 - Saved setup brief with a target budget and priorities
 - Upgrade route with estimated costs and priority levels
-- Basic connection checker for connector names and port direction, with saved checks and inventory-linked defaults\n- Interactive 8 × 6 conceptual room planner with add, select, move, rotate and remove controls\n- Practical gaming, audio, recording and workspace tune-up checklist
+- Basic connection checker for connector names and port direction, with saved checks and inventory-linked defaults
+- Interactive 8 × 6 conceptual room planner with add, select, move, rotate and remove controls
+- Practical gaming, audio, recording and workspace tune-up checklist
 - Browser-local persistence using localStorage
 
 ## Run locally
@@ -34,3 +36,7 @@ RigRoute is an independent project. Product names and trademarks belong to their
 ## Equipment comparison
 
 The My setup page includes a side-by-side comparison for two saved inventory items. It recognises clearly labelled values in user-entered notes (for example, `CPU: Ryzen 5 5600`, `GPU: RTX 5060`, `RAM: 16GB`, `Storage: 1TB SSD`, or `Refresh rate: 144Hz`). Missing or unlabelled values remain unknown. Matching text is not proof of equivalent performance or device compatibility; this is a comparison of the user's notes, not a verified product-specification database. The parser also recognises common shorthand entries such as `Ryzen 5 5600 · RTX 5060 8GB · 16GB RAM · 1TB SSD`, while leaving unsupported or ambiguous values unknown.
+
+## Sourced starter gear catalogue
+
+The Gear catalogue page currently contains four starter entries: AMD Ryzen 5 5600, NVIDIA GeForce RTX 5060 reference specifications, Kingston FURY Beast DDR4 series, and Kingston NV3 1TB (SNV3S/1000G). Each entry links to a manufacturer page or datasheet and can be added to the local equipment inventory. The catalogue is intentionally small; it does not imply that these products are suitable for every build or compatible with one another. Exact model variants and part numbers must be checked against the linked manufacturer source. Prices are not included.
