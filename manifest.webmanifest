@@ -1,7 +1,7 @@
 {
-  "name": "Atlas — The free encyclopedia of everything",
+  "name": "Atlas — PC, gaming, technology & modern history",
   "short_name": "Atlas",
-  "description": "A detailed, photo-rich encyclopedia of the world, powered by Wikipedia's open knowledge.",
+  "description": "Explore PC hardware, gaming, technology and modern history through interactive explainers, comparisons, timelines and original guides.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
