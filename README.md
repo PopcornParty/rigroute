@@ -1,22 +1,20 @@
-# Object Atlas
+# Atlas
 
-A standalone reference encyclopedia for real-world products and objects, built around factual entries, source links and verified interactive 3D models.
+A Wikipedia-style, photo-rich encyclopedia interface for exploring the world.
 
-## Product direction
-- Browse and search a structured catalogue of real-world objects.
-- Inspect factual specifications, dimensions, manufacturer details and source references.
-- Open accurate 3D models when available; rotate and inspect them.
-- Clearly distinguish verified 1:1 models from representative geometry.
-- No room planner, setup inventory, upgrade planner or product-placement workflow.
+## What it does
+- Search across Wikipedia's large, continuously maintained knowledge base.
+- Browse a subject guide with major categories and subcategories.
+- Read full articles with headings, images, tables, diagrams and references.
+- Open original Wikipedia pages and source histories.
+- Choose light, dark or system appearance, article text size and reading width.
+- Responsive layout for phones, tablets and desktop.
 
-## Data
-- `data/asset-library.json` contains the searchable metadata index.
-- `assets/models/<category>/<id>.gltf` stores bundled 3D models.
-- `assets/thumbnails/<id>.webp` stores preview images.
-- `docs/3d-asset-library.md` defines accuracy, provenance and model licensing rules.
+## Content and attribution
+Article text and photographs are retrieved live from the Wikipedia and Wikimedia APIs. They are not copied into this repository. Each article links back to its original Wikipedia page, where contributor history and image licensing/attribution details are available. Wikipedia text is available under CC BY-SA; individual media files may have different licences, which are shown on their Commons file pages.
 
-## Accuracy policy
-Never call a model 1:1 unless the exact product variant and its dimensions/geometry have been verified. Keep manufacturer facts source-linked. Unknown facts stay unknown. Record the model's licence and attribution before bundling it.
+## Project
+The repository name remains `rigroute` for continuity, but the app is now called **Atlas**. The old 3D object catalogue and model viewer have been retired. No 3D models or 3D viewer are part of the product.
 
-## Deployment
-GitHub Pages deploys the static app, data and local asset folders from `main`. The interface includes light/dark/system themes, saved display preferences, category and subcategory navigation, and an interactive glTF viewer with orbit, zoom, reset and fullscreen controls. Eleven source-linked entries now span consumer technology, furniture, astronomy, plants, wildlife and architecture. Eleven original procedural glTF previews are bundled. They are explicitly labelled representative, not 1:1 manufacturer geometry. The taxonomy spans 12 top-level categories and more than 110 subcategories; keep expanding the catalogue with sourced entries.
+## Run and deploy
+This is a static site. Open `index.html` locally or deploy the repository with GitHub Pages. An internet connection is required to search and load live encyclopedia content.
