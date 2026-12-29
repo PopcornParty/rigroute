@@ -1,8 +1,8 @@
-# RigRoute 3D Asset Library
+# Object Atlas — 3D reference library
 
 ## Purpose
 
-A bundled, browsable reference database for real products and generic room objects. It is designed to power product research, 3D inspection, setup inventory and room placement.
+A browsable encyclopedia of real-world products and objects. Each entry combines source-linked facts with an independently tracked 3D model record. This is a reference and inspection product, not a room planner, inventory manager or setup builder.
 
 ## Accuracy rules
 
@@ -12,7 +12,7 @@ A bundled, browsable reference database for real products and generic room objec
 - Unknown facts remain null/unknown. Do not infer dimensions from photographs.
 - Keep a source URL and access date for each manufacturer fact.
 - Record the model's source, licence and required attribution before bundling it.
-- Partner variants (for example, different graphics-card coolers) need separate entries and separate models.
+- Product variants need separate entries and separate models when their geometry differs.
 
 ## Repository layout
 
@@ -27,16 +27,10 @@ The metadata index should load first. GLB files and thumbnails should load only 
 
 Each entry has a stable ID, type, name, manufacturer/model identity, categories, factual fields, source references, tags and a model record.
 
-The model record tracks:
-- format and repository path
-- thumbnail path
-- geometry status
-- accuracy level
-- whether dimensions have been independently checked
-- licence and attribution
+The model record tracks format, repository path, thumbnail path, geometry status, accuracy level, whether dimensions have been independently checked, licence and attribution.
 
-Supported future formats should prioritise GLB/glTF. Do not embed binary model data as base64 in the main HTML or JSON.
+Supported model formats should prioritise GLB/glTF. Do not embed binary model data as base64 in the main HTML or JSON.
 
 ## Current seed
 
-The first entries are real products with manufacturer-linked facts. Their model status is deliberately `not-yet-added`; they are not represented as having 3D models until an exact, legally reusable model is obtained and verified.
+The starter entries are real products with manufacturer-linked facts. Their model status is deliberately `not-yet-added`; they are not represented as having 3D models until an exact, legally reusable model is obtained and verified.
