@@ -1,13 +1,13 @@
 {
-  "name": "Object Atlas — The world, in detail",
-  "short_name": "Object Atlas",
-  "description": "A reference encyclopedia for real-world products, objects, specifications and verified 3D models.",
+  "name": "Atlas — The free encyclopedia of everything",
+  "short_name": "Atlas",
+  "description": "A detailed, photo-rich encyclopedia of the world, powered by Wikipedia's open knowledge.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f5f6f3",
-  "theme_color": "#f5f6f3",
+  "background_color": "#f7f7f5",
+  "theme_color": "#f7f7f5",
   "categories": [
     "education",
     "reference"
