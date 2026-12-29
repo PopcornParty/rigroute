@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Check application JavaScript syntax
+        run: node -e "const fs=require('fs');const html=fs.readFileSync('index.html','utf8');const scripts=[...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];if(!scripts.length)throw new Error('No application script found');for(const script of scripts)new Function(script[1]);console.log('Application JavaScript syntax passed');"
       - name: Prepare static site
         run: |
           mkdir -p _site
