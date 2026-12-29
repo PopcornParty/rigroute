@@ -337,6 +337,190 @@
         "furniture",
         "storage"
       ]
+    },
+    {
+      "id": "earths-moon",
+      "type": "natural-object",
+      "name": "Earth’s Moon",
+      "manufacturer": "Natural satellite",
+      "modelNumber": "—",
+      "category": [
+        "Science & Nature",
+        "Astronomy"
+      ],
+      "summary": "Earth’s only natural satellite: a rocky world shaped by ancient impacts and volcanic plains.",
+      "facts": {
+        "meanDiameter": "3,476 km",
+        "meanDistanceFromEarth": "384,400 km",
+        "surfaceGravity": "1.62 m/s² (about 0.165 g)",
+        "orbitalPeriod": "27.3 days (sidereal)",
+        "rotation": "Synchronous rotation; the same hemisphere generally faces Earth",
+        "surface": "Impact craters, ancient lava plains and polar water ice"
+      },
+      "sources": [
+        {
+          "label": "NASA — Moon Facts",
+          "url": "https://science.nasa.gov/moon/facts/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "label": "NASA — Moon Fact Sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "model": {
+        "format": "gltf",
+        "path": "./assets/models/science/earths-moon.gltf",
+        "thumbnail": null,
+        "geometryStatus": "representative",
+        "accuracy": "representative",
+        "dimensionsVerified": false,
+        "license": "Original procedural reference geometry",
+        "attribution": "Object Atlas; smooth sphere, not terrain-accurate lunar data"
+      },
+      "tags": [
+        "moon",
+        "astronomy",
+        "space",
+        "satellite",
+        "lunar"
+      ]
+    },
+    {
+      "id": "quercus-robur",
+      "type": "natural-object",
+      "name": "English Oak",
+      "manufacturer": "Quercus robur",
+      "modelNumber": "Species profile",
+      "category": [
+        "Science & Nature",
+        "Plants"
+      ],
+      "summary": "A large deciduous tree native to Europe, recognised by lobed leaves and acorns.",
+      "facts": {
+        "scientificName": "Quercus robur",
+        "typicalMaximumHeight": "Up to about 40 m",
+        "crown": "Broad; mature trees can exceed 8 m in width",
+        "lifespan": "Can live for more than 1,000 years",
+        "ecology": "Provides habitat and food for many species"
+      },
+      "sources": [
+        {
+          "label": "Royal Botanic Gardens, Kew — Oak tree",
+          "url": "https://www.kew.org/plants/oak-tree",
+          "accessed": "2026-12-29"
+        },
+        {
+          "label": "Kew — Plants of the World Online: Quercus robur",
+          "url": "https://powo.science.kew.org/taxon/304293-2/general-information",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "model": {
+        "format": "gltf",
+        "path": "./assets/models/science/english-oak.gltf",
+        "thumbnail": null,
+        "geometryStatus": "representative",
+        "accuracy": "representative",
+        "dimensionsVerified": false,
+        "license": "Original procedural reference geometry",
+        "attribution": "Object Atlas; stylised tree silhouette, not a botanical scan"
+      },
+      "tags": [
+        "tree",
+        "oak",
+        "plant",
+        "botany",
+        "acorn"
+      ]
+    },
+    {
+      "id": "red-fox-vulpes-vulpes",
+      "type": "natural-object",
+      "name": "Red Fox",
+      "manufacturer": "Vulpes vulpes",
+      "modelNumber": "Species profile",
+      "category": [
+        "Science & Nature",
+        "Animals"
+      ],
+      "summary": "A highly adaptable canid found in both urban and rural environments across the UK.",
+      "facts": {
+        "scientificName": "Vulpes vulpes",
+        "shoulderHeight": "Approximately 40 cm",
+        "typicalWeight": "About 5–8 kg",
+        "topSpeed": "Up to around 50 km/h",
+        "identification": "Pointed ears, rusty-red coat and bushy tail",
+        "habitat": "Urban and rural environments"
+      },
+      "sources": [
+        {
+          "label": "RSPCA — Foxes in the UK",
+          "url": "https://www.rspca.org.uk/adviceandwelfare/wildlife/foxes",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "model": {
+        "format": "gltf",
+        "path": "./assets/models/science/red-fox.gltf",
+        "thumbnail": null,
+        "geometryStatus": "representative",
+        "accuracy": "representative",
+        "dimensionsVerified": false,
+        "license": "Original procedural reference geometry",
+        "attribution": "Object Atlas; stylised educational silhouette, not a photogrammetry scan"
+      },
+      "tags": [
+        "fox",
+        "mammal",
+        "wildlife",
+        "canid",
+        "UK"
+      ]
+    },
+    {
+      "id": "eiffel-tower",
+      "type": "structure",
+      "name": "Eiffel Tower",
+      "manufacturer": "Designed by Gustave Eiffel’s company",
+      "modelNumber": "Paris landmark",
+      "category": [
+        "Architecture & Structures",
+        "Towers"
+      ],
+      "summary": "The wrought-iron lattice tower built for the 1889 Exposition Universelle in Paris.",
+      "facts": {
+        "currentHeight": "330 m including antennas",
+        "inaugurated": "31 March 1889",
+        "originalHeight": "312 m at inauguration",
+        "material": "Wrought iron",
+        "location": "Paris, France"
+      },
+      "sources": [
+        {
+          "label": "Official Eiffel Tower website — Why does the Eiffel Tower change size?",
+          "url": "https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "model": {
+        "format": "gltf",
+        "path": "./assets/models/architecture/eiffel-tower.gltf",
+        "thumbnail": null,
+        "geometryStatus": "representative",
+        "accuracy": "representative",
+        "dimensionsVerified": false,
+        "license": "Original procedural reference geometry",
+        "attribution": "Object Atlas; simplified lattice silhouette, not engineering CAD"
+      },
+      "tags": [
+        "tower",
+        "Paris",
+        "architecture",
+        "iron",
+        "landmark"
+      ]
     }
   ],
   "taxonomy": [
