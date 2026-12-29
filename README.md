@@ -1,0 +1,31 @@
+# RigRoute
+
+**Your setup, figured out.** RigRoute is a gaming and creator setup command centre: track your equipment, plan a workspace, map upgrades and work through practical optimisation checks.
+
+## Current MVP
+
+- Responsive dashboard for desktop and mobile
+- Equipment inventory with categories, intended use and optional prices
+- Setup coverage overview and tracked equipment value
+- Saved setup brief with a target budget and priorities
+- Upgrade route with estimated costs and priority levels
+- Practical gaming, audio, recording and workspace tune-up checklist
+- Browser-local persistence using localStorage
+
+## Run locally
+
+Open `index.html` in a modern browser. No build step or dependencies are required.
+
+## Data and privacy
+
+The current MVP stores its data in the browser's localStorage on the device being used. It does not currently have accounts, cloud sync, a product catalogue, live compatibility data or payments. Do not treat estimated prices or checklist items as verified product recommendations.
+
+## Roadmap
+
+1. Validate the core workflow with real gamers and creators.
+2. Add structured equipment specifications and evidence-based compatibility checks.
+3. Build richer workspace planning and upgrade comparisons.
+4. Add optional account-based sync only when there is a clear user need.
+5. Test monetisation only after the product delivers repeat value.
+
+RigRoute is an independent project. Product names and trademarks belong to their respective owners.
