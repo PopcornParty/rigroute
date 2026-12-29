@@ -53,3 +53,7 @@ The searchable Gear catalogue includes six entries, each with a manufacturer sou
 - Logitech C920 HD Pro Webcam — [Logitech UK product page](https://www.logitech.com/en-gb/shop/p/c920-pro-hd-webcam.960-001055)
 
 The Dell entry records its QHD resolution and different maximum refresh rates over DisplayPort and HDMI. The Logitech entry records 1080p/30fps, its 78° diagonal field of view, autofocus and built-in stereo microphones. Catalogue specifications were checked against the linked manufacturer pages on 29 December 2026. The list remains a starter catalogue, not an exhaustive database; confirm exact variants and supported features with the manufacturer before making a purchase or compatibility decision.
+
+## Catalogue and equipment comparison
+
+The Compare equipment panel now lets users choose from either their saved inventory or the six-product sourced starter catalogue. It compares available labelled fields side by side and links catalogue entries back to their manufacturer sources. Missing fields are shown as not listed; they are not treated as proof that a product lacks a feature. The comparison is a specification-text reference only and does not score products, benchmark performance, establish compatibility or recommend a purchase. User-inventory values remain user-entered.
