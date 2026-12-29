@@ -73,3 +73,7 @@ Each catalogue card can add a product either to the equipment inventory or to th
 ## Upgrade route editing
 
 Upgrade entries can be edited after creation. Users can set or clear an estimated GBP cost, change priority, update the reason/notes, and track status as Considering, Planned, Purchased or Skipped. Catalogue-derived entries retain their manufacturer source link. Unknown prices remain unset and are excluded from known-estimate totals rather than being treated as free.
+
+## Budget-aware upgrade planning
+
+The Upgrade Route includes a budget planner linked to the target budget in Build & plan. Users can also set the target directly on the Upgrade Route page. It separates known planned estimates (Considering and Planned) from Purchased items, excludes Skipped items, flags missing prices, shows remaining budget or the amount over target, and lists active ideas in priority order. This uses user-entered estimates only; it does not fetch live retailer prices or decide what someone should buy.
