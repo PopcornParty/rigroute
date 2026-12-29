@@ -81,3 +81,7 @@ The Upgrade Route includes a budget planner linked to the target budget in Build
 ## Retailer price research on upgrades
 
 Each upgrade can store a retailer name, a manually checked price, a product-page URL and the date the price was checked. The retailer price takes precedence over the rough estimate in budget totals; clearing it falls back to the estimate. Product-page links are limited to HTTP(S) URLs. This is user-entered research, not an automatic price feed, stock check, endorsement or guarantee that a price remains current. Recheck the retailer before purchasing.
+
+## Expanded creator gear catalogue
+
+The curated starter catalogue now includes Logitech Brio 500, HyperX SoloCast 2 and Elgato Stream Deck Neo, in addition to the existing PC, display, camera, mouse and microphone entries. Each new entry links to manufacturer information and records the date the specifications were checked. The comparison view now recognises additional creator-relevant fields including camera megapixels, focus type, microphone type, custom keys, additional controls and dimensions. Catalogue specifications are not a substitute for checking the exact product revision, operating-system requirements, ports and included accessories before purchase.
