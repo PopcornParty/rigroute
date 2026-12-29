@@ -9,7 +9,7 @@
 - Setup coverage overview and tracked equipment value
 - Saved setup brief with a target budget and priorities
 - Upgrade route with estimated costs and priority levels
-- Practical gaming, audio, recording and workspace tune-up checklist
+- Basic connection checker for connector names and port direction, with saved checks and inventory-name suggestions\n- Practical gaming, audio, recording and workspace tune-up checklist
 - Browser-local persistence using localStorage
 
 ## Run locally
@@ -18,7 +18,7 @@ Open `index.html` in a modern browser. No build step or dependencies are require
 
 ## Data and privacy
 
-The current MVP stores its data in the browser's localStorage on the device being used. It does not currently have accounts, cloud sync, a product catalogue, live compatibility data or payments. Do not treat estimated prices or checklist items as verified product recommendations.
+The current MVP stores its data in the browser's localStorage on the device being used. It does not currently have accounts, cloud sync, a verified product catalogue, device-specific compatibility data or payments. The connection checker only compares user-entered connector types and port roles; it does not verify bandwidth, supported features, power delivery, adapters or device-specific compatibility. Do not treat estimated prices or checklist items as verified product recommendations.
 
 ## Roadmap
 
