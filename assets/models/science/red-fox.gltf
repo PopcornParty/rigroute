@@ -7,9 +7,7 @@
   "scenes": [
     {
       "nodes": [
-        {
-          "mesh": 0
-        }
+        0
       ]
     }
   ],
@@ -336,6 +334,11 @@
       "componentType": 5123,
       "count": 36,
       "type": "SCALAR"
+    }
+  ],
+  "nodes": [
+    {
+      "mesh": 0
     }
   ]
 }
