@@ -117,3 +117,14 @@ The gear catalogue includes the MSI B550-A PRO with manufacturer-listed AM4, B55
 The ASUS TUF GAMING B550-PLUS profile now records a captured qualified-memory list entry for Kingston FURY Beast part number **KF432C16BB/16**. The catalogue includes that specific 16GB DDR4-3200 CL16 module. When a board profile has QVL entries, RigRoute asks for the exact RAM part number and distinguishes a listed part from a part number not found in the stored entries. Not found is explicitly not treated as proof of incompatibility. Other motherboard profiles without stored QVL data receive only a memory-generation check. Speed, capacity, DIMM population, BIOS and CPU-dependent memory behaviour still require checking against the current manufacturer documentation.
 
 Sources: [MSI B550-A PRO specifications](https://www.msi.com/Motherboard/B550-A-PRO/Specification), [MSI B550-A PRO support](https://www.msi.com/Motherboard/B550-A-PRO/support#cpu), [ASUS TUF GAMING B550-PLUS memory QVL](https://www.asus.com/us/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b550-plus/helpdesk_qvl_memory?model2Name=TUF-GAMING-B550-PLUS), and [Kingston's ASUS TUF GAMING B550-PLUS memory compatibility listing](https://www.kingston.com/en/memory/search/model/101288/asus-tuf-gaming-b550-plus-motherboard).
+
+## Test RigRoute in a browser
+
+RigRoute is a static, single-file app. To publish a browser-accessible test version with GitHub Pages:
+
+1. Open this repository's **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. The workflow `.github/workflows/deploy-pages.yml` deploys the root `index.html` whenever a commit reaches `main`, and can also be run manually from the Actions tab.
+4. After the first successful deployment, open **https://popcornparty.github.io/rigroute/**. The first deployment can take a few minutes.
+
+The app stores its setup data in the current browser's local storage, so data does not automatically sync between devices or browsers. This is a test deployment, not a production service.
