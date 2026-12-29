@@ -29,3 +29,8 @@ The current MVP stores its data in the browser's localStorage on the device bein
 5. Test monetisation only after the product delivers repeat value.
 
 RigRoute is an independent project. Product names and trademarks belong to their respective owners.
+
+
+## Equipment comparison
+
+The My setup page includes a side-by-side comparison for two saved inventory items. It recognises clearly labelled values in user-entered notes (for example, `CPU: Ryzen 5 5600`, `GPU: RTX 5060`, `RAM: 16GB`, `Storage: 1TB SSD`, or `Refresh rate: 144Hz`). Missing or unlabelled values remain unknown. Matching text is not proof of equivalent performance or device compatibility; this is a comparison of the user's notes, not a verified product-specification database.
