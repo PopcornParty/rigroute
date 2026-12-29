@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "RigRoute 3D Asset Library",
-  "description": "A locally bundled reference library of real products and generic room assets. Product facts and 3D geometry are tracked independently; only verified, dimension-matched models may be labelled 1:1.",
+  "description": "A locally bundled encyclopedia of real-world products and objects. Product facts and 3D geometry are tracked independently; only verified, dimension-matched models may be labelled 1:1.",
   "units": "mm",
   "entries": [
     {
