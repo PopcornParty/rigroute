@@ -90,7 +90,7 @@ a{color:#a9a0ff;text-underline-offset:3px}a:hover{color:#d0cbff}input[type=check
 <div class="field"><label>Graphics card</label><select id="studio-gpu"></select></div>
 <div class="field"><label>Memory</label><select id="studio-ram"></select></div>
 <div class="field"><label>Storage</label><select id="studio-storage"></select></div>
-<div class="field"><label>Case</label><select id="studio-case"><option>Black mid-tower</option><option>White mid-tower</option><option>Compact case</option></select></div>
+<div class="field"><label>Case</label><select id="studio-case"><option>Black mid-tower</option><option>White mid-tower</option><option>Compact case</option></select></div><div class="field"><label>Exact graphics card model</label><input id="studio-gpu-detail" placeholder="e.g. Gigabyte RTX 5060 8GB"></div><div class="field"><label>Memory capacity</label><input id="studio-ram-capacity" placeholder="e.g. 16GB"></div><div class="field"><label>Memory speed</label><input id="studio-ram-speed" placeholder="e.g. DDR4-3200"></div><div class="field"><label>Exact storage model</label><input id="studio-storage-detail" placeholder="e.g. Kingston SNV3S1000G 1TB"></div>
 </div><div class="formactions"><button class="btn primary" onclick="savePcProfile()">Save PC</button><button class="btn" onclick="loadKnownPc()">Fill my current PC</button></div><div id="studio-pc-status" class="small muted"></div><div id="studio-pc-list"></div></div>
 <div class="card"><div class="cardhead"><h2>PC preview</h2></div><div id="pc-model-preview" class="pc-model-preview">Save a PC profile to preview it.</div><div id="pc-model-specs" class="small muted"></div><button class="btn primary" style="width:100%;margin-top:12px" onclick="placeSelectedPc()">Place PC in room</button></div></div>
 <div class="card"><div class="cardhead"><h2>Room workspace</h2><div class="view-switch"><button class="btn active" id="view-2d" data-view="2d" onclick="setStudioView(this.dataset.view)">2D</button><button class="btn" id="view-3d" data-view="3d" onclick="setStudioView(this.dataset.view)">3D</button></div></div>
@@ -411,17 +411,17 @@ function fillPcSelectors(){
  groups.forEach(([id,test])=>{const el=document.getElementById(id);if(!el)return;const old=el.value;el.innerHTML='<option value="">Choose product</option>'+CATALOGUE.filter(test).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');if([...el.options].some(o=>o.value===old))el.value=old});
 }
 function loadKnownPc(){
- document.getElementById('studio-pc-name').value='My gaming PC';
+ document.getElementById('studio-pc-name').value='My gaming PC';document.getElementById('studio-gpu-detail').value='Gigabyte RTX 5060 8GB';document.getElementById('studio-ram-capacity').value='16GB';document.getElementById('studio-ram-speed').value='DDR4-3200';document.getElementById('studio-storage-detail').value='Kingston SNV3S1000G 1TB NVMe';
  [['studio-cpu','ryzen 5 5600'],['studio-gpu','rtx 5060'],['studio-ram','kingston fury beast ddr4'],['studio-storage','kingston nv3 1tb']].forEach(([id,q])=>{const p=CATALOGUE.find(x=>x.name.toLowerCase().includes(q));if(p)document.getElementById(id).value=p.id});
  document.getElementById('studio-pc-status').textContent='Example profile filled from catalogue products. Check the exact RAM kit and storage part number before saving.';
 }
-function pcSpecs(p){return p.parts.map(x=>x.kind+': '+x.name).join(' · ')}
+function pcSpecs(p){const base=p.parts.map(x=>x.kind+': '+x.name);if(p.details?.gpu)base.push('Exact GPU: '+p.details.gpu);if(p.details?.ramCapacity||p.details?.ramSpeed)base.push('Memory: '+[p.details.ramCapacity,p.details.ramSpeed].filter(Boolean).join(' '));if(p.details?.storage)base.push('Exact storage: '+p.details.storage);return base.join(' · ')}
 function currentPc(){return data.pcs.find(p=>p.id===selectedPcId)||data.pcs[data.pcs.length-1]||null}
 function savePcProfile(){
  const ids=['studio-cpu','studio-gpu','studio-ram','studio-storage'].map(id=>document.getElementById(id).value);
  if(!ids[0]||!ids[1]){document.getElementById('studio-pc-status').textContent='Choose at least a processor and graphics card.';return}
  const parts=ids.map(id=>CATALOGUE.find(p=>p.id===id)).filter(Boolean);
- const p={id:crypto.randomUUID(),name:document.getElementById('studio-pc-name').value.trim()||'My PC',caseStyle:document.getElementById('studio-case').value,parts};
+ const p={id:crypto.randomUUID(),name:document.getElementById('studio-pc-name').value.trim()||'My PC',caseStyle:document.getElementById('studio-case').value,details:{gpu:document.getElementById('studio-gpu-detail').value.trim(),ramCapacity:document.getElementById('studio-ram-capacity').value.trim(),ramSpeed:document.getElementById('studio-ram-speed').value.trim(),storage:document.getElementById('studio-storage-detail').value.trim()},parts};
  data.pcs.push(p);selectedPcId=p.id;data.selectedPcId=p.id;localStorage.setItem(KEY,JSON.stringify(data));renderStudio();
  document.getElementById('studio-pc-status').textContent='Saved '+p.name+' with '+parts.length+' catalogue selections.';
 }
