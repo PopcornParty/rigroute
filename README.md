@@ -11,7 +11,7 @@ A standalone reference encyclopedia for real-world products and objects, built a
 
 ## Data
 - `data/asset-library.json` contains the searchable metadata index.
-- `assets/models/<category>/<id>.glb` stores bundled 3D models.
+- `assets/models/<category>/<id>.gltf` stores bundled 3D models.
 - `assets/thumbnails/<id>.webp` stores preview images.
 - `docs/3d-asset-library.md` defines accuracy, provenance and model licensing rules.
 
@@ -19,4 +19,4 @@ A standalone reference encyclopedia for real-world products and objects, built a
 Never call a model 1:1 unless the exact product variant and its dimensions/geometry have been verified. Keep manufacturer facts source-linked. Unknown facts stay unknown. Record the model's licence and attribution before bundling it.
 
 ## Deployment
-GitHub Pages deploys the static app, data and local asset folders from `main`. The interface includes light/dark/system themes, saved display preferences, category and subcategory navigation, and an interactive glTF viewer with orbit, zoom, reset and fullscreen controls. Three original procedural reference models are bundled for the starter entries. They are explicitly labelled representative, not 1:1 manufacturer geometry. The taxonomy currently spans 12 top-level categories and 111 subcategories; the product catalogue itself is still a small seed and must grow with sourced entries.
+GitHub Pages deploys the static app, data and local asset folders from `main`. The interface includes light/dark/system themes, saved display preferences, category and subcategory navigation, and an interactive glTF viewer with orbit, zoom, reset and fullscreen controls. Eleven source-linked entries now span consumer technology, furniture, astronomy, plants, wildlife and architecture. Eleven original procedural glTF previews are bundled. They are explicitly labelled representative, not 1:1 manufacturer geometry. The taxonomy spans 12 top-level categories and more than 110 subcategories; keep expanding the catalogue with sourced entries.
