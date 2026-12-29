@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "title": "RigRoute 3D Asset Library",
+  "title": "Object Atlas",
   "description": "A locally bundled encyclopedia of real-world products and objects. Product facts and 3D geometry are tracked independently; only verified, dimension-matched models may be labelled 1:1.",
   "units": "mm",
   "entries": [
@@ -42,14 +42,14 @@
         }
       ],
       "model": {
-        "format": null,
-        "path": null,
+        "format": "gltf",
+        "path": "./assets/models/technology/corsair-4000d-airflow-black.gltf",
         "thumbnail": null,
-        "geometryStatus": "not-yet-added",
-        "accuracy": "unavailable",
+        "geometryStatus": "representative",
+        "accuracy": "representative",
         "dimensionsVerified": false,
-        "license": null,
-        "attribution": null
+        "license": "Original procedural reference geometry",
+        "attribution": "Object Atlas; simplified reference geometry, not manufacturer CAD"
       },
       "tags": [
         "PC",
@@ -91,14 +91,14 @@
         }
       ],
       "model": {
-        "format": null,
-        "path": null,
+        "format": "gltf",
+        "path": "./assets/models/technology/elgato-stream-deck-neo.gltf",
         "thumbnail": null,
-        "geometryStatus": "not-yet-added",
-        "accuracy": "unavailable",
+        "geometryStatus": "representative",
+        "accuracy": "representative",
         "dimensionsVerified": false,
-        "license": null,
-        "attribution": null
+        "license": "Original procedural reference geometry",
+        "attribution": "Object Atlas; simplified reference geometry, not manufacturer CAD"
       },
       "tags": [
         "creator",
@@ -132,20 +132,193 @@
         }
       ],
       "model": {
-        "format": null,
-        "path": null,
+        "format": "gltf",
+        "path": "./assets/models/technology/logitech-g502-x-wired.gltf",
         "thumbnail": null,
-        "geometryStatus": "not-yet-added",
-        "accuracy": "unavailable",
+        "geometryStatus": "representative",
+        "accuracy": "representative",
         "dimensionsVerified": false,
-        "license": null,
-        "attribution": null
+        "license": "Original procedural reference geometry",
+        "attribution": "Object Atlas; simplified reference geometry, not manufacturer CAD"
       },
       "tags": [
         "mouse",
         "gaming",
         "wired",
         "Logitech G"
+      ]
+    }
+  ],
+  "taxonomy": [
+    {
+      "name": "Technology",
+      "subcategories": [
+        "Computers",
+        "PC cases",
+        "Processors",
+        "Graphics cards",
+        "Motherboards",
+        "Memory",
+        "Storage",
+        "Power supplies",
+        "Cooling",
+        "Monitors",
+        "Laptops",
+        "Tablets",
+        "Phones",
+        "Cameras",
+        "Audio equipment",
+        "Printers",
+        "Networking",
+        "Smart home",
+        "Peripherals",
+        "Keyboards",
+        "Mice",
+        "Controllers",
+        "Displays"
+      ]
+    },
+    {
+      "name": "Vehicles & Transport",
+      "subcategories": [
+        "Cars",
+        "Motorcycles",
+        "Bicycles",
+        "Trucks",
+        "Buses",
+        "Trains",
+        "Aircraft",
+        "Boats",
+        "Ships",
+        "Electric vehicles",
+        "Engines",
+        "Vehicle components"
+      ]
+    },
+    {
+      "name": "Home & Living",
+      "subcategories": [
+        "Furniture",
+        "Lighting",
+        "Kitchen appliances",
+        "Laundry appliances",
+        "Heating & cooling",
+        "Bathroom fixtures",
+        "Cookware",
+        "Tableware",
+        "Home electronics",
+        "Cleaning equipment",
+        "Garden equipment"
+      ]
+    },
+    {
+      "name": "Tools & Machinery",
+      "subcategories": [
+        "Hand tools",
+        "Power tools",
+        "Workshop machines",
+        "Construction equipment",
+        "Agricultural machinery",
+        "Industrial robots",
+        "Measuring instruments",
+        "Safety equipment"
+      ]
+    },
+    {
+      "name": "Science & Nature",
+      "subcategories": [
+        "Animals",
+        "Plants",
+        "Minerals",
+        "Rocks",
+        "Fossils",
+        "Microscopes",
+        "Laboratory equipment",
+        "Astronomy",
+        "Weather instruments"
+      ]
+    },
+    {
+      "name": "Architecture & Structures",
+      "subcategories": [
+        "Buildings",
+        "Bridges",
+        "Towers",
+        "Monuments",
+        "Building materials",
+        "Architectural details"
+      ]
+    },
+    {
+      "name": "Sports & Outdoors",
+      "subcategories": [
+        "Fitness equipment",
+        "Sports equipment",
+        "Camping gear",
+        "Outdoor clothing",
+        "Water sports",
+        "Winter sports",
+        "Climbing equipment"
+      ]
+    },
+    {
+      "name": "Fashion & Accessories",
+      "subcategories": [
+        "Clothing",
+        "Footwear",
+        "Watches",
+        "Jewellery",
+        "Bags",
+        "Eyewear",
+        "Wearable technology"
+      ]
+    },
+    {
+      "name": "Arts & Collectibles",
+      "subcategories": [
+        "Musical instruments",
+        "Art objects",
+        "Sculptures",
+        "Coins",
+        "Stamps",
+        "Antiques",
+        "Design objects",
+        "Toys & models"
+      ]
+    },
+    {
+      "name": "Food & Packaging",
+      "subcategories": [
+        "Food products",
+        "Beverage containers",
+        "Packaging",
+        "Kitchen tools",
+        "Food production equipment"
+      ]
+    },
+    {
+      "name": "Infrastructure",
+      "subcategories": [
+        "Power generation",
+        "Electrical equipment",
+        "Water systems",
+        "Telecommunications",
+        "Road infrastructure",
+        "Rail infrastructure",
+        "Public utilities"
+      ]
+    },
+    {
+      "name": "Materials",
+      "subcategories": [
+        "Metals",
+        "Polymers",
+        "Wood",
+        "Glass",
+        "Ceramics",
+        "Composites",
+        "Textiles",
+        "Paper & board"
       ]
     }
   ]
