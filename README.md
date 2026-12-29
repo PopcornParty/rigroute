@@ -85,3 +85,7 @@ Each upgrade can store a retailer name, a manually checked price, a product-page
 ## Expanded creator gear catalogue
 
 The curated starter catalogue now includes Logitech Brio 500, HyperX SoloCast 2 and Elgato Stream Deck Neo, in addition to the existing PC, display, camera, mouse and microphone entries. Each new entry links to manufacturer information and records the date the specifications were checked. The comparison view now recognises additional creator-relevant fields including camera megapixels, focus type, microphone type, custom keys, additional controls and dimensions. Catalogue specifications are not a substitute for checking the exact product revision, operating-system requirements, ports and included accessories before purchase.
+
+## Catalogue browsing and comparison
+
+The gear catalogue supports text search, category filtering and sorting by featured order, product name or category. Equipment comparisons render as a side-by-side specification table and omit fields that are not listed for either item. When a field appears for only one product, the other is explicitly shown as not listed. The comparison remains a reference of supplied specification text, not a benchmark, product ranking or compatibility verdict.
