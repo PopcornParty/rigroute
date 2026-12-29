@@ -72,7 +72,27 @@ function selectRoomObject(id){selectedRoomId=id;renderRoom()}
 function renderRoom(){const grid=document.getElementById('room-grid');if(!grid)return;grid.innerHTML=Array.from({length:48},(_,i)=>'<div class="room-tile" style="grid-column:'+(i%8+1)+';grid-row:'+(Math.floor(i/8)+1)+'"></div>').join('');data.room.forEach(o=>{const el=document.createElement('button');el.className='room-object'+(o.id===selectedRoomId?' selected':'');el.style.gridColumn=(o.x+1)+' / span '+o.w;el.style.gridRow=(o.y+1)+' / span '+o.h;el.innerHTML='<span class="obj-icon">'+esc(o.icon)+'</span>'+esc(o.name)+'<small>'+(o.x+1)+', '+(o.y+1)+'</small>';el.onclick=()=>selectRoomObject(o.id);grid.appendChild(el)});document.getElementById('room-count').textContent=data.room.length+' objects';document.getElementById('room-palette').innerHTML=roomTypes.map(t=>'<button onclick="addRoomObject(\''+t.type+'\')"><span>'+t.icon+'</span>'+t.name+'</button>').join('');const o=data.room.find(x=>x.id===selectedRoomId);document.getElementById('selected-object').innerHTML=o?'<b style="color:var(--text)">'+esc(o.icon)+' '+esc(o.name)+'</b><br>Position: '+(o.x+1)+', '+(o.y+1)+'<br>Size: '+o.w+' × '+o.h+' tiles':'Select an object on the plan to move or edit it.'}
 
 const SPEC_FIELDS=['CPU','GPU','RAM','Memory','Storage','SSD','HDD','Resolution','Refresh rate','Screen size','Capacity'];
-function extractSpecs(raw){const out={};const parts=String(raw||'').split(/[·,;\n]+/);for(const part of parts){const m=part.trim().match(/^([A-Za-z ]+)\s*[:=-]\s*(.+)$/);if(m){const key=m[1].trim().toLowerCase();const aliases={processor:'cpu',graphics:'gpu',memory:'memory'};const label=aliases[key]||key;const allowed=['cpu','gpu','ram','memory','storage','ssd','hdd','resolution','refresh rate','screen size','capacity'];if(allowed.includes(label))out[label]=m[2].trim()}}if(out.memory&&!out.ram)out.ram=out.memory;return out}
+function extractSpecs(raw){
+ const out={},parts=String(raw||'').split(/[·,;\n]+/);
+ for(const part of parts){
+  const value=part.trim();if(!value)continue;
+  const m=value.match(/^([A-Za-z ]+)\s*[:=-]\s*(.+)$/);
+  if(m){
+   const key=m[1].trim().toLowerCase(),aliases={processor:'cpu',graphics:'gpu',memory:'ram'};
+   const label=aliases[key]||key;
+   if(['cpu','gpu','ram','storage','ssd','hdd','resolution','refresh rate','screen size','capacity'].includes(label))out[label]=m[2].trim();
+   continue;
+  }
+  if(!out.cpu&&/^(?:AMD\s+)?Ryzen\s+[3579]\b|^Intel\s+(?:Core|Core\s+Ultra)\b|^Core\s+i[3579]-/i.test(value))out.cpu=value;
+  else if(!out.gpu&&/^(?:(?:NVIDIA|GeForce)\s+)?RTX\s+\d{3,4}\b|^(?:(?:AMD\s+)?Radeon\s+)?RX\s+\d{3,4}\b/i.test(value))out.gpu=value;
+  else if(!out.ram&&/\b\d+(?:\.\d+)?\s*(?:GB|TB)\s*(?:DDR[345]\w*|RAM|memory)\b/i.test(value))out.ram=value;
+  else if(!out.storage&&/\b\d+(?:\.\d+)?\s*(?:GB|TB)\s*(?:SSD|HDD|NVMe|storage)\b/i.test(value))out.storage=value;
+  else if(!out['refresh rate']&&/\b\d{2,3}\s*Hz\b/i.test(value))out['refresh rate']=value;
+  else if(!out.resolution&&/\b(?:4K|8K|1080p|1440p|2160p|1920\s*[x×]\s*1080|2560\s*[x×]\s*1440)\b/i.test(value))out.resolution=value;
+  else if(!out['screen size']&&/\b\d+(?:\.\d+)?\s*(?:inches|inch|in)\b/i.test(value))out['screen size']=value;
+ }
+ return out;
+}
 function renderCompareOptions(){for(const id of ['compare-a','compare-b']){const el=document.getElementById(id);if(!el)continue;const old=el.value;el.innerHTML='<option value="">Choose equipment</option>'+data.gear.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');if(data.gear.some(x=>x.id===old))el.value=old}}
 function compareGear(){const a=data.gear.find(x=>x.id===document.getElementById('compare-a').value),b=data.gear.find(x=>x.id===document.getElementById('compare-b').value),out=document.getElementById('compare-result');if(!a||!b){out.innerHTML='<div class="result warn"><strong>Choose two items</strong><span class="small">Select two pieces of equipment from your inventory.</span></div>';return}if(a.id===b.id){out.innerHTML='<div class="result warn"><strong>Choose two different items</strong></div>';return}const sa=extractSpecs(a.specs),sb=extractSpecs(b.specs),fields=['CPU','GPU','RAM','Storage','Resolution','Refresh rate','Screen size','Capacity'];const rows=fields.map(f=>{const av=sa[f.toLowerCase()],bv=sb[f.toLowerCase()],state=!av||!bv?'Unknown':av.toLowerCase()===bv.toLowerCase()?'Same entered value':'Different entered values';return '<div class="item" style="align-items:flex-start"><div class="grow"><b>'+esc(f)+'</b><small>'+esc(av||'Unknown — not entered')+'</small></div><div class="grow"><b>'+esc(state)+'</b><small>'+esc(bv||'Unknown — not entered')+'</small></div></div>'}).join('');const known=fields.filter(f=>sa[f.toLowerCase()]&&sb[f.toLowerCase()]).length;out.innerHTML='<div class="notice" style="margin-top:14px">Comparing saved notes only. “Same” means the entered text matches, not that the devices are equivalent. This does not establish compatibility or performance.</div><div class="item"><div class="grow"><b>'+esc(a.name)+'</b><small>'+esc(a.category)+'</small></div><div class="grow"><b>'+esc(b.name)+'</b><small>'+esc(b.category)+'</small></div></div>'+rows+'<p class="small muted">'+known+' of '+fields.length+' specification fields have values on both items. Use labels such as CPU: or GPU: in your notes for them to be recognised.</p>'}
 document.getElementById('compare-run').addEventListener('click',compareGear);
