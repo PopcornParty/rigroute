@@ -77,3 +77,7 @@ Upgrade entries can be edited after creation. Users can set or clear an estimate
 ## Budget-aware upgrade planning
 
 The Upgrade Route includes a budget planner linked to the target budget in Build & plan. Users can also set the target directly on the Upgrade Route page. It separates known planned estimates (Considering and Planned) from Purchased items, excludes Skipped items, flags missing prices, shows remaining budget or the amount over target, and lists active ideas in priority order. This uses user-entered estimates only; it does not fetch live retailer prices or decide what someone should buy.
+
+## Retailer price research on upgrades
+
+Each upgrade can store a retailer name, a manually checked price, a product-page URL and the date the price was checked. The retailer price takes precedence over the rough estimate in budget totals; clearing it falls back to the estimate. Product-page links are limited to HTTP(S) URLs. This is user-entered research, not an automatic price feed, stock check, endorsement or guarantee that a price remains current. Recheck the retailer before purchasing.
