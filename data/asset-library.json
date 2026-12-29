@@ -1,155 +1,134 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "title": "Atlas",
-  "description": "A Wikipedia-style encyclopedia interface. Article content and images are retrieved live from Wikipedia and Wikimedia APIs.",
+  "description": "A focused encyclopedia for PC hardware, gaming, consumer technology, engineering and modern history.",
   "contentProvider": "Wikipedia",
   "contentApi": "https://en.wikipedia.org/w/api.php",
   "taxonomy": [
     {
-      "name": "Science",
+      "name": "PC & Computing",
       "subcategories": [
-        "Physics",
-        "Chemistry",
-        "Biology",
-        "Astronomy",
-        "Earth science",
-        "Mathematics",
-        "Medicine",
-        "Ecology"
+        "Desktop PCs",
+        "Gaming PCs",
+        "PC components",
+        "Graphics cards",
+        "Processors",
+        "Motherboards",
+        "Memory (RAM)",
+        "Storage drives",
+        "Power supplies",
+        "PC cases",
+        "Cooling systems",
+        "Monitors",
+        "Keyboards",
+        "Mice",
+        "Headsets",
+        "Webcams",
+        "Printers",
+        "Networking",
+        "Operating systems",
+        "Windows",
+        "Linux",
+        "macOS",
+        "PC building",
+        "Overclocking",
+        "Computer history"
       ]
     },
     {
-      "name": "History",
+      "name": "Gaming",
       "subcategories": [
-        "Ancient history",
-        "Medieval history",
-        "Modern history",
+        "PC gaming",
+        "Console gaming",
+        "PlayStation",
+        "Xbox",
+        "Nintendo",
+        "Gaming laptops",
+        "Gaming handhelds",
+        "Game engines",
+        "Game development",
+        "Game design",
+        "Game genres",
+        "Esports",
+        "Online multiplayer",
+        "Game streaming",
+        "Gaming peripherals",
+        "Virtual reality",
+        "Cloud gaming",
+        "Game preservation",
+        "Gaming history"
+      ]
+    },
+    {
+      "name": "Consumer Technology",
+      "subcategories": [
+        "Smartphones",
+        "iPhone",
+        "Android phones",
+        "Tablets",
+        "Laptops",
+        "Televisions",
+        "Monitors and displays",
+        "Cameras",
+        "Photography gear",
+        "Headphones",
+        "Speakers",
+        "Wearables",
+        "Smartwatches",
+        "Smart home",
+        "Home networking",
+        "Drones",
+        "Audio equipment",
+        "Batteries and charging",
+        "USB and connectivity"
+      ]
+    },
+    {
+      "name": "Technology & Engineering",
+      "subcategories": [
+        "Artificial intelligence",
+        "Robotics",
+        "Software",
+        "Programming",
+        "Web development",
+        "Cybersecurity",
+        "Computer networks",
+        "Databases",
+        "Cloud computing",
+        "Semiconductors",
+        "Electronics",
+        "Microprocessors",
+        "3D printing",
+        "Mechanical engineering",
+        "Electrical engineering",
+        "Renewable energy",
+        "Space technology",
+        "Automotive technology",
+        "Internet history"
+      ]
+    },
+    {
+      "name": "Modern History",
+      "subcategories": [
+        "20th-century history",
+        "21st-century history",
         "World War I",
         "World War II",
-        "British history",
-        "Archaeology",
-        "Historical figures"
-      ]
-    },
-    {
-      "name": "Geography",
-      "subcategories": [
-        "Countries",
-        "Cities",
-        "Rivers",
-        "Mountains",
-        "Oceans",
-        "Islands",
-        "Landmarks",
-        "National parks"
-      ]
-    },
-    {
-      "name": "Technology",
-      "subcategories": [
-        "Computers",
-        "Artificial intelligence",
-        "Internet",
-        "Engineering",
-        "Electronics",
-        "Robotics",
-        "Transport technology"
-      ]
-    },
-    {
-      "name": "Nature",
-      "subcategories": [
-        "Mammals",
-        "Birds",
-        "Reptiles",
-        "Insects",
-        "Marine life",
-        "Trees",
-        "Flowers",
-        "Habitats"
-      ]
-    },
-    {
-      "name": "People",
-      "subcategories": [
-        "Scientists",
-        "Inventors",
-        "Artists",
-        "Writers",
-        "Explorers",
-        "Leaders",
-        "Athletes"
-      ]
-    },
-    {
-      "name": "Culture",
-      "subcategories": [
-        "Books",
-        "Films",
-        "Music",
-        "Art movements",
-        "Architecture",
-        "Languages",
-        "Mythology"
-      ]
-    },
-    {
-      "name": "Space",
-      "subcategories": [
-        "Planets",
-        "Moons",
-        "Stars",
-        "Galaxies",
-        "Space exploration",
-        "Spacecraft",
-        "Astronomy missions"
-      ]
-    },
-    {
-      "name": "Society",
-      "subcategories": [
-        "Law",
-        "Economics",
-        "Education",
-        "Politics",
-        "Religion",
-        "Philosophy",
-        "Languages"
-      ]
-    },
-    {
-      "name": "Sports",
-      "subcategories": [
-        "Football",
-        "Cricket",
-        "Tennis",
-        "Basketball",
-        "Olympic sports",
-        "Motorsport",
-        "Athletics"
-      ]
-    },
-    {
-      "name": "Food",
-      "subcategories": [
-        "Ingredients",
-        "Dishes",
-        "Cooking techniques",
-        "Food history",
-        "Agriculture",
-        "Nutrition"
-      ]
-    },
-    {
-      "name": "Everyday objects",
-      "subcategories": [
-        "Household items",
-        "Tools",
-        "Materials",
-        "Clothing",
-        "Musical instruments",
-        "Vehicles",
-        "Inventions"
+        "The Cold War",
+        "Post-war Europe",
+        "British history since 1900",
+        "Modern United Kingdom",
+        "The space race",
+        "The digital revolution",
+        "The rise of the internet",
+        "Modern conflicts",
+        "Political history",
+        "Civil rights movements",
+        "Social movements",
+        "Economic history since 1900",
+        "Modern inventions",
+        "Recent history",
+        "Historical timelines"
       ]
     }
   ]
