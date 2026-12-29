@@ -314,6 +314,7 @@ function runPcCompatibility(){
   else{status='good';title='Motherboard and memory generation match';detail='Both list '+board.memoryType+'. Check the exact motherboard memory specifications and QVL for supported capacities, speeds and kit part numbers.'}
  }else{title='Choose a CPU, motherboard or memory item';detail='This first compatibility checker covers CPU-to-motherboard socket/chipset checks and memory-generation checks. Other component pairings are not assessed yet.'}
  const links=[{label:'AMD Ryzen 5 5600 specifications',url:'https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600.html'},{label:'AMD AM4 chipset compatibility table',url:'https://www.amd.com/en/products/processors/chipsets/am4.html'}];
+ if(board?.item.compat?.supportUrl)links.push({label:board.item.name+' CPU support list',url:board.item.compat.supportUrl});
  out.innerHTML='<div class="result '+status+'"><strong>'+title+'</strong><span class="small">'+detail+'</span><div class="small" style="margin-top:8px">Checked components: '+esc(a.item.name)+' + '+esc(b.item.name)+'</div><div class="small" style="margin-top:8px">'+links.map(x=>'<a href="'+x.url+'" target="_blank" rel="noopener noreferrer">'+esc(x.label)+' ↗</a>').join(' · ')+'</div></div>';
 }
 function compareGear(){
