@@ -5,11 +5,11 @@
 ## Current MVP
 
 - Responsive dashboard for desktop and mobile
-- Equipment inventory with categories, intended use and optional prices
+- Equipment inventory with categories, intended use, optional prices and optional default connector/port-role details
 - Setup coverage overview and tracked equipment value
 - Saved setup brief with a target budget and priorities
 - Upgrade route with estimated costs and priority levels
-- Basic connection checker for connector names and port direction, with saved checks and inventory-name suggestions\n- Practical gaming, audio, recording and workspace tune-up checklist
+- Basic connection checker for connector names and port direction, with saved checks and inventory-linked defaults\n- Interactive 8 × 6 conceptual room planner with add, select, move, rotate and remove controls\n- Practical gaming, audio, recording and workspace tune-up checklist
 - Browser-local persistence using localStorage
 
 ## Run locally
@@ -18,7 +18,7 @@ Open `index.html` in a modern browser. No build step or dependencies are require
 
 ## Data and privacy
 
-The current MVP stores its data in the browser's localStorage on the device being used. It does not currently have accounts, cloud sync, a verified product catalogue, device-specific compatibility data or payments. The connection checker only compares user-entered connector types and port roles; it does not verify bandwidth, supported features, power delivery, adapters or device-specific compatibility. Do not treat estimated prices or checklist items as verified product recommendations.
+The current MVP stores its data in the browser's localStorage on the device being used. It does not currently have accounts, cloud sync, a verified product catalogue, device-specific compatibility data or payments. The connection checker only compares selected or user-entered connector types and port roles; inventory connector details are optional user-entered defaults, not verified specifications; it does not verify bandwidth, supported features, power delivery, adapters or device-specific compatibility. Do not treat estimated prices or checklist items as verified product recommendations.
 
 ## Roadmap
 
